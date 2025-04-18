@@ -1,5 +1,6 @@
 import { ElementCreator } from './utils/element-creator';
 import { Header } from './components/header/header';
+import { Main } from './components/main/main';
 import { HTMLTags } from './enums';
 
 enum CssClasses {
@@ -9,12 +10,14 @@ enum CssClasses {
 export class App {
   private appWrapper: HTMLElement;
   private header: Header;
+  private main: Main;
 
   constructor() {
     this.header = new Header();
+    this.main = new Main();
     this.appWrapper = new ElementCreator(HTMLTags.div, CssClasses.AppWrapper).node;
 
-    this.appWrapper.append(this.header.node);
+    this.appWrapper.append(this.header.node, this.main.node);
   }
 
   public start(): void {

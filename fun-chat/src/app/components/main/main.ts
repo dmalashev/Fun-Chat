@@ -1,0 +1,13 @@
+import './main.css';
+import { ElementCreator } from '../../utils/element-creator';
+import { HTMLTags } from '../../enums';
+
+enum CssClasses {
+  Main = 'main',
+}
+
+export class Main extends ElementCreator {
+  constructor() {
+    super(HTMLTags.main, CssClasses.Main);
+  }
+}
