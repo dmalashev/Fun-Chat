@@ -7,3 +7,7 @@ export enum HTMLTags {
   a = 'a',
   img = 'img',
 }
+
+export enum EventNames {
+  hashchange = 'hashchange',
+}
