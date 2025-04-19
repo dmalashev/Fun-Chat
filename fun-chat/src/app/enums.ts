@@ -1,16 +1,16 @@
 export enum HTMLTags {
+  a = 'a',
+  button = 'button',
+  div = 'div',
+  fieldset = 'fieldset',
+  footer = 'footer',
   h1 = 'h1',
   header = 'header',
-  main = 'main',
-  footer = 'footer',
-  div = 'div',
-  a = 'a',
   img = 'img',
   input = 'input',
-  button = 'button',
   label = 'label',
-  fieldset = 'fieldset',
   legend = 'legend',
+  main = 'main',
 }
 
 export enum EventNames {
