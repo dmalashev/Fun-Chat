@@ -1,5 +1,13 @@
-export class App {
-  constructor() {}
+import { Router } from './components/router/router';
 
-  public start(): void {}
+export class App {
+  private router: Router;
+
+  constructor() {
+    this.router = new Router(document.body);
+  }
+
+  public start(): void {
+    this.router.redirect('login');
+  }
 }
