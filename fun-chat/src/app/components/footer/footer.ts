@@ -19,7 +19,7 @@ export class Footer extends ElementCreator {
     this.addRSSLogo();
   }
 
-  private addGitHubLink() {
+  private addGitHubLink(): void {
     const link: HTMLElement = new ElementCreator(HTMLTags.a, CssClasses.GithubLink, 'dmalashev', {
       href: 'https://github.com/dmalashev',
       target: '_blank',
@@ -34,13 +34,13 @@ export class Footer extends ElementCreator {
     this.node.append(link);
   }
 
-  private addYear() {
+  private addYear(): void {
     const year: HTMLElement = new ElementCreator(HTMLTags.div, undefined, '2025').node;
 
     this.node.append(year);
   }
 
-  private addRSSLogo() {
+  private addRSSLogo(): void {
     const logoContainer: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.RSSLogo, 'School').node;
 
     const image: HTMLElement = new ElementCreator(HTMLTags.img, undefined, undefined, {

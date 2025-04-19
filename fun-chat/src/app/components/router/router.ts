@@ -10,7 +10,7 @@ export class Router {
     this.pageContainer = pageContainer;
   }
 
-  public redirect(route: string) {
+  public redirect(route: string): void {
     while (this.pageContainer.firstChild) {
       this.pageContainer.firstChild.remove();
     }

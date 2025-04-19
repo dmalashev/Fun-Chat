@@ -14,7 +14,7 @@ export class Header extends ElementCreator {
     this.addLogo();
   }
 
-  private addLogo() {
+  private addLogo(): void {
     const logo: HTMLElement = new ElementCreator(HTMLTags.h1, CssClasses.Logo, 'Fun Chat').node;
     this.node.append(logo);
   }
