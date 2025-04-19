@@ -6,6 +6,11 @@ export enum HTMLTags {
   div = 'div',
   a = 'a',
   img = 'img',
+  input = 'input',
+  button = 'button',
+  label = 'label',
+  fieldset = 'fieldset',
+  legend = 'legend',
 }
 
 export enum EventNames {
