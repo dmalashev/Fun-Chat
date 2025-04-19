@@ -15,7 +15,8 @@ export class Router {
       this.pageContainer.firstChild.remove();
     }
 
-    const page: IPage | undefined = this.pages.find((page) => page.route === route);
+    const page: IPage | undefined =
+      this.pages.find((page) => page.route === route) ?? this.pages.find((page) => page.route === 'error');
 
     if (page) {
       this.pageContainer.append(page.node);

@@ -1,5 +1,6 @@
 import { LoginPage } from '../../pages/login/login';
 import { ChatPage } from '../../pages/chat/chat';
+import { ErrorPage } from '../../pages/error/error';
 import { IPage } from '../../interfaces';
 
 export const pages: IPage[] = [
@@ -11,5 +12,10 @@ export const pages: IPage[] = [
   {
     route: 'chat',
     node: new ChatPage().node,
+  },
+
+  {
+    route: 'error',
+    node: new ErrorPage().node,
   },
 ];
