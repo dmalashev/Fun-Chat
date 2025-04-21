@@ -38,7 +38,7 @@ export class LoginPage extends ElementCreator {
   }
 
   private addLoginButton(): HTMLElement {
-    return new ElementCreator(HTMLTags.button, CssClasses.Button, 'LogIn').node;
+    return new ElementCreator(HTMLTags.button, CssClasses.Button, 'LogIn', { type: 'submit', autofocus: '' }).node;
   }
 
   private addAboutButton(): HTMLElement {
@@ -54,10 +54,23 @@ export class LoginPage extends ElementCreator {
     return field;
   }
 
+  private addForm(): HTMLElement {
+    const form: HTMLElement = new ElementCreator(HTMLTags.form).node;
+
+    form.append(this.addFormField());
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      console.log('submit');
+    });
+
+    return form;
+  }
+
   private addContent(): void {
     const contentWrapper: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.ContentWrapper).node;
 
-    contentWrapper.append(this.addFormField(), this.addAboutButton());
+    contentWrapper.append(this.addForm(), this.addAboutButton());
     this.node.append(contentWrapper);
   }
 }

@@ -4,6 +4,7 @@ export enum HTMLTags {
   div = 'div',
   fieldset = 'fieldset',
   footer = 'footer',
+  form = 'form',
   h1 = 'h1',
   header = 'header',
   img = 'img',
