@@ -15,3 +15,7 @@ export interface IUserAuthenticationObject {
     };
   };
 }
+
+export interface IUserParameters {
+  isAuthenticated: boolean;
+}
