@@ -16,4 +16,5 @@ export enum HTMLTags {
 
 export enum EventNames {
   hashchange = 'hashchange',
+  input = 'input',
 }
