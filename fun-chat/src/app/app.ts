@@ -1,8 +1,10 @@
 import { Router } from './components/router/router';
-import { EventNames } from './enums';
+import { EventNames, PageRoutes } from './enums';
 import { Socket } from './api/socket';
 import { createPages } from './components/functions/create-pages';
 import { IUserParameters } from './interfaces';
+
+const StorageKey: string = 'FC_USER_PARAMS';
 
 export class App {
   private router: Router;
@@ -13,7 +15,7 @@ export class App {
     this.socket = new Socket(this);
     this.router = new Router(document.body, createPages(this.socket));
 
-    const storageData: string | null = globalThis.sessionStorage.getItem('FC_USER_PARAMS');
+    const storageData: string | null = globalThis.sessionStorage.getItem(StorageKey);
     if (storageData) {
       const userParameters: IUserParameters = JSON.parse(storageData);
 
@@ -27,24 +29,24 @@ export class App {
     globalThis.addEventListener(EventNames.hashchange, () => {
       const route = globalThis.location.hash.replace('#', '');
 
-      if (route === 'login' || route === 'chat' || route === '') {
+      if (route === PageRoutes.Login || route === PageRoutes.Chat || route === '') {
         this.redirectToCorrespondingPage();
       } else {
         this.router.redirect(route);
       }
     });
 
-    globalThis.addEventListener('changeUserParameters', () => {
-      globalThis.sessionStorage.setItem('FC_USER_PARAMS', JSON.stringify(this.userParameters));
+    globalThis.addEventListener(EventNames.changeUserParameters, () => {
+      globalThis.sessionStorage.setItem(StorageKey, JSON.stringify(this.userParameters));
       this.redirectToCorrespondingPage();
     });
   }
 
   private redirectToCorrespondingPage(): void {
     if (this.userParameters.isAuthenticated) {
-      this.router.redirect('chat');
+      this.router.redirect(PageRoutes.Chat);
     } else {
-      this.router.redirect('login');
+      this.router.redirect(PageRoutes.Login);
     }
   }
 

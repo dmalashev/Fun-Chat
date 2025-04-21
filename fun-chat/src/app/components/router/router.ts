@@ -1,4 +1,5 @@
 import { IPage } from '../../interfaces';
+import { PageRoutes } from '../../enums';
 
 export class Router {
   private pages: IPage[];
@@ -15,7 +16,7 @@ export class Router {
     }
 
     const page: IPage | undefined =
-      this.pages.find((page) => page.route === route) ?? this.pages.find((page) => page.route === 'error');
+      this.pages.find((page) => page.route === route) ?? this.pages.find((page) => page.route === PageRoutes.Error);
 
     if (page) {
       this.pageContainer.append(page.node);

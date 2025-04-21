@@ -1,6 +1,6 @@
 import './login.css';
 import { ElementCreator } from '../../utils/element-creator';
-import { HTMLTags, EventNames, RequestTypes } from '../../enums';
+import { HTMLTags, EventNames, RequestTypes, Attributes } from '../../enums';
 import { Socket } from '../../api/socket';
 import { IUserAuthenticationObject } from '../../interfaces';
 
@@ -33,13 +33,13 @@ export class LoginPage extends ElementCreator {
       input.addEventListener(EventNames.input, (): void => {
         if (input.value.length < 5) {
           errorLabel.textContent = 'The length of the name must be minimum 5 symbols';
-          input.removeAttribute('valid');
+          input.removeAttribute(Attributes.Valid);
         } else if (input.value.length > 15) {
           errorLabel.textContent = 'The length of the name must be maximum 15 symbols';
-          input.removeAttribute('valid');
+          input.removeAttribute(Attributes.Valid);
         } else {
           errorLabel.textContent = '';
-          input.setAttribute('valid', 'a');
+          input.setAttribute(Attributes.Valid, 'a');
         }
       });
     }
@@ -59,13 +59,13 @@ export class LoginPage extends ElementCreator {
       input.addEventListener(EventNames.input, (): void => {
         if (input.value.length < 5) {
           errorLabel.textContent = 'The length of the password must be minimum 5 symbols';
-          input.removeAttribute('valid');
+          input.removeAttribute(Attributes.Valid);
         } else if (input.value === input.value.toUpperCase() || input.value === input.value.toLowerCase()) {
           errorLabel.textContent = 'The password must contain both upper and lower case symbols';
-          input.removeAttribute('valid');
+          input.removeAttribute(Attributes.Valid);
         } else {
           errorLabel.textContent = '';
-          input.setAttribute('valid', 'a');
+          input.setAttribute(Attributes.Valid, 'a');
         }
       });
     }
@@ -113,7 +113,7 @@ export class LoginPage extends ElementCreator {
     const loginInput: Element = loginInputContainer.children[0];
     const passwordInput: Element = passwordInputContainer.children[0];
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener(EventNames.submit, (event) => {
       event.preventDefault();
 
       if (loginInput instanceof HTMLInputElement && passwordInput instanceof HTMLInputElement) {
@@ -133,10 +133,10 @@ export class LoginPage extends ElementCreator {
     });
 
     form.addEventListener(EventNames.input, function (): void {
-      if (loginInput.hasAttribute('valid') && passwordInput.hasAttribute('valid')) {
-        loginButton.removeAttribute('disabled');
+      if (loginInput.hasAttribute(Attributes.Valid) && passwordInput.hasAttribute(Attributes.Valid)) {
+        loginButton.removeAttribute(Attributes.Disabled);
       } else {
-        loginButton.setAttribute('disabled', '');
+        loginButton.setAttribute(Attributes.Disabled, '');
       }
     });
 

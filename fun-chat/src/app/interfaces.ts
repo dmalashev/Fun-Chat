@@ -1,7 +1,7 @@
-import { RequestTypes } from './enums';
+import { RequestTypes, PageRoutes } from './enums';
 
 export interface IPage {
-  route: string;
+  route: PageRoutes;
   node: HTMLElement;
 }
 

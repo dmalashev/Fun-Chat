@@ -3,21 +3,22 @@ import { ChatPage } from '../../pages/chat/chat';
 import { ErrorPage } from '../../pages/error/error';
 import { IPage } from '../../interfaces';
 import { Socket } from '../../api/socket';
+import { PageRoutes } from '../../enums';
 
 export function createPages(socket: Socket): IPage[] {
   return [
     {
-      route: 'login',
+      route: PageRoutes.Login,
       node: new LoginPage(socket).node,
     },
 
     {
-      route: 'chat',
+      route: PageRoutes.Chat,
       node: new ChatPage().node,
     },
 
     {
-      route: 'error',
+      route: PageRoutes.Error,
       node: new ErrorPage().node,
     },
   ];

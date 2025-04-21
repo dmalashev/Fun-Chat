@@ -15,10 +15,25 @@ export enum HTMLTags {
 }
 
 export enum EventNames {
+  changeUserParameters = 'changeUserParameters',
   hashchange = 'hashchange',
   input = 'input',
+  message = 'message',
+  open = 'open',
+  submit = 'submit',
 }
 
 export enum RequestTypes {
   USER_LOGIN = 'USER_LOGIN',
+}
+
+export enum Attributes {
+  Disabled = 'disabled',
+  Valid = 'valid',
+}
+
+export enum PageRoutes {
+  Login = 'login',
+  Chat = 'chat',
+  Error = 'error',
 }
