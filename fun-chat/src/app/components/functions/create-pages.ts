@@ -21,7 +21,7 @@ export function createPages(socket: Socket, router: Router): IPage[] {
 
     {
       route: PageRoutes.About,
-      node: new AboutPage().node,
+      node: new AboutPage(router).node,
     },
 
     {
