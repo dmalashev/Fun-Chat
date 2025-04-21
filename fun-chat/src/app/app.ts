@@ -20,19 +20,28 @@ export class App {
 
     globalThis.addEventListener(EventNames.hashchange, () => {
       const route = globalThis.location.hash.replace('#', '');
-      this.router.redirect(route);
+
+      if (route === 'login' || route === 'chat' || route === '') {
+        this.redirectToCorrespondingPage();
+      } else {
+        this.router.redirect(route);
+      }
     });
 
     globalThis.addEventListener('changeUserParameters', () => {
-      if (this.userParameters.isAuthenticated) {
-        this.router.redirect('chat');
-      } else {
-        this.router.redirect('login');
-      }
+      this.redirectToCorrespondingPage();
     });
   }
 
+  private redirectToCorrespondingPage(): void {
+    if (this.userParameters.isAuthenticated) {
+      this.router.redirect('chat');
+    } else {
+      this.router.redirect('login');
+    }
+  }
+
   public start(): void {
-    this.router.redirect('login');
+    this.redirectToCorrespondingPage();
   }
 }
