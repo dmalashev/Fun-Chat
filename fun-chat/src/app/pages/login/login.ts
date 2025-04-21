@@ -28,10 +28,13 @@ export class LoginPage extends ElementCreator {
       input.addEventListener(EventNames.input, (): void => {
         if (input.value.length < 5) {
           errorLabel.textContent = 'The length of the name must be minimum 5 symbols';
+          input.removeAttribute('valid');
         } else if (input.value.length > 15) {
           errorLabel.textContent = 'The length of the name must be maximum 15 symbols';
+          input.removeAttribute('valid');
         } else {
           errorLabel.textContent = '';
+          input.setAttribute('valid', 'a');
         }
       });
     }
@@ -51,10 +54,13 @@ export class LoginPage extends ElementCreator {
       input.addEventListener(EventNames.input, (): void => {
         if (input.value.length < 5) {
           errorLabel.textContent = 'The length of the password must be minimum 5 symbols';
+          input.removeAttribute('valid');
         } else if (input.value === input.value.toUpperCase() || input.value === input.value.toLowerCase()) {
           errorLabel.textContent = 'The password must contain both upper and lower case symbols';
+          input.removeAttribute('valid');
         } else {
           errorLabel.textContent = '';
+          input.setAttribute('valid', 'a');
         }
       });
     }
@@ -65,7 +71,11 @@ export class LoginPage extends ElementCreator {
   }
 
   private addLoginButton(): HTMLElement {
-    return new ElementCreator(HTMLTags.button, CssClasses.Button, 'LogIn', { type: 'submit', autofocus: '' }).node;
+    return new ElementCreator(HTMLTags.button, CssClasses.Button, 'LogIn', {
+      type: 'submit',
+      autofocus: '',
+      disabled: '',
+    }).node;
   }
 
   private addAboutButton(): HTMLElement {
@@ -76,7 +86,7 @@ export class LoginPage extends ElementCreator {
     const field: HTMLElement = new ElementCreator(HTMLTags.fieldset, CssClasses.FormField).node;
     const legend: HTMLElement = new ElementCreator(HTMLTags.legend, undefined, 'Authentication').node;
 
-    field.append(legend, this.addLoginInput(), this.addPasswordInput(), this.addLoginButton());
+    field.append(legend);
 
     return field;
   }
@@ -84,11 +94,31 @@ export class LoginPage extends ElementCreator {
   private addForm(): HTMLElement {
     const form: HTMLElement = new ElementCreator(HTMLTags.form).node;
 
-    form.append(this.addFormField());
+    const formField: HTMLElement = this.addFormField();
+
+    const loginInputContainer: HTMLElement = this.addLoginInput();
+    const passwordInputContainer: HTMLElement = this.addPasswordInput();
+
+    const loginButton: HTMLElement = this.addLoginButton();
+
+    formField.append(loginInputContainer, passwordInputContainer, loginButton);
+
+    form.append(formField);
+
+    const loginInput: Element = loginInputContainer.children[0];
+    const passwordInput: Element = passwordInputContainer.children[0];
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       console.log('submit');
+    });
+
+    form.addEventListener(EventNames.input, function (): void {
+      if (loginInput.hasAttribute('valid') && passwordInput.hasAttribute('valid')) {
+        loginButton.removeAttribute('disabled');
+      } else {
+        loginButton.setAttribute('disabled', '');
+      }
     });
 
     return form;
