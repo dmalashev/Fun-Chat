@@ -13,7 +13,8 @@ export class App {
 
   constructor() {
     this.socket = new Socket(this);
-    this.router = new Router(document.body, createPages(this.socket));
+    this.router = new Router(document.body);
+    this.router.setPages(createPages(this.socket, this.router));
 
     const storageData: string | null = globalThis.sessionStorage.getItem(StorageKey);
     if (storageData) {

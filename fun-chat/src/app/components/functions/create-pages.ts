@@ -5,12 +5,13 @@ import { ErrorPage } from '../../pages/error/error';
 import { IPage } from '../../interfaces';
 import { Socket } from '../../api/socket';
 import { PageRoutes } from '../../enums';
+import { Router } from '../router/router';
 
-export function createPages(socket: Socket): IPage[] {
+export function createPages(socket: Socket, router: Router): IPage[] {
   return [
     {
       route: PageRoutes.Login,
-      node: new LoginPage(socket).node,
+      node: new LoginPage(socket, router).node,
     },
 
     {

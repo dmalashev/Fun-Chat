@@ -5,9 +5,13 @@ export class Router {
   private pages: IPage[];
   private pageContainer: HTMLElement;
 
-  constructor(pageContainer: HTMLElement, pagesArray: IPage[]) {
+  constructor(pageContainer: HTMLElement, pagesArray: IPage[] = []) {
     this.pages = pagesArray;
     this.pageContainer = pageContainer;
+  }
+
+  public setPages(pages: IPage[]): void {
+    this.pages = pages;
   }
 
   public redirect(route: string): void {

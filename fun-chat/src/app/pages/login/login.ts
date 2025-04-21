@@ -1,8 +1,9 @@
 import './login.css';
 import { ElementCreator } from '../../utils/element-creator';
-import { HTMLTags, EventNames, RequestTypes, Attributes } from '../../enums';
+import { HTMLTags, EventNames, RequestTypes, Attributes, PageRoutes } from '../../enums';
 import { Socket } from '../../api/socket';
 import { IUserAuthenticationObject } from '../../interfaces';
+import { Router } from '../../components/router/router';
 
 enum CssClasses {
   PageContainer = 'page-container',
@@ -16,10 +17,12 @@ enum CssClasses {
 
 export class LoginPage extends ElementCreator {
   private socket: Socket;
+  private router: Router;
 
-  constructor(socket: Socket) {
+  constructor(socket: Socket, router: Router) {
     super(HTMLTags.div, CssClasses.PageContainer);
     this.socket = socket;
+    this.router = router;
 
     this.addContent();
   }
@@ -84,7 +87,13 @@ export class LoginPage extends ElementCreator {
   }
 
   private addAboutButton(): HTMLElement {
-    return new ElementCreator(HTMLTags.button, CssClasses.Button, 'About app').node;
+    const button: HTMLElement = new ElementCreator(HTMLTags.button, CssClasses.Button, 'About app').node;
+
+    button.addEventListener(EventNames.click, (): void => {
+      this.router.redirect(PageRoutes.About);
+    });
+
+    return button;
   }
 
   private addFormField(): HTMLElement {
