@@ -8,6 +8,6 @@ enum CssClasses {
 
 export class Main extends ElementCreator {
   constructor() {
-    super(HTMLTags.main, CssClasses.Main);
+    super(HTMLTags.main, CssClasses.Main, 'Sorry, there is no chat here :(');
   }
 }
