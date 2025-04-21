@@ -7,6 +7,7 @@ import { HTMLTags } from '../../enums';
 
 enum CssClasses {
   PageContainer = 'page-container',
+  ChatPageWrapper = 'chat-page-wrapper',
 }
 
 export class ChatPage extends ElementCreator {
@@ -15,7 +16,7 @@ export class ChatPage extends ElementCreator {
   private footer: Footer;
 
   constructor() {
-    super(HTMLTags.div, CssClasses.PageContainer);
+    super(HTMLTags.div, CssClasses.ChatPageWrapper);
     this.header = new Header();
     this.main = new Main();
     this.footer = new Footer();
