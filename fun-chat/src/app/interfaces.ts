@@ -16,6 +16,14 @@ export interface IUserAuthenticationObject {
   };
 }
 
+export interface IMessageObject {
+  id: string;
+  type: RequestTypes;
+  payload: {
+    error: string;
+  };
+}
+
 export interface IUserParameters {
   isAuthenticated: boolean;
 }

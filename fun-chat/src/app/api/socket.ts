@@ -1,5 +1,5 @@
-import { LoadingModal } from '../components/loading-modal/loading-modal';
-import { IUserAuthenticationObject } from '../interfaces';
+import { MessageModal } from '../components/message-modal/message-modal';
+import { IUserAuthenticationObject, IMessageObject } from '../interfaces';
 import { App } from '../app';
 import { EventNames, RequestTypes } from '../enums';
 
@@ -7,28 +7,32 @@ const SERVER_URL: string = 'ws://localhost:4000';
 
 export class Socket {
   private socket: WebSocket;
-  private loadingModal: LoadingModal;
+  private messageModal: MessageModal;
   private idCounter: number;
   private app: App;
   private changeUserParametersEvent: Event;
 
   constructor(app: App) {
     this.socket = new WebSocket(SERVER_URL);
-    this.loadingModal = new LoadingModal();
+    this.messageModal = new MessageModal();
     this.idCounter = 0;
     this.app = app;
     this.changeUserParametersEvent = new Event(EventNames.changeUserParameters);
 
-    this.loadingModal.addModalToPage();
+    this.messageModal.addLoadingModalToPage();
 
     this.socket.addEventListener(EventNames.open, (): void => {
-      this.loadingModal.removeModalFromPage();
+      this.messageModal.removeModalFromPage();
     });
 
     this.socket.addEventListener(EventNames.message, (event: MessageEvent): void => {
-      if (JSON.parse(event.data).type === RequestTypes.USER_LOGIN) {
+      const messageObject: IMessageObject = JSON.parse(event.data);
+
+      if (messageObject.type === RequestTypes.USER_LOGIN) {
         this.app.userParameters.isAuthenticated = true;
         globalThis.dispatchEvent(this.changeUserParametersEvent);
+      } else if (messageObject.type === RequestTypes.ERROR) {
+        this.messageModal.addErrorModalToPage(messageObject.payload.error);
       }
     });
   }

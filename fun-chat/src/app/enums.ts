@@ -16,6 +16,7 @@ export enum HTMLTags {
 
 export enum EventNames {
   changeUserParameters = 'changeUserParameters',
+  click = 'click',
   hashchange = 'hashchange',
   input = 'input',
   message = 'message',
@@ -25,6 +26,7 @@ export enum EventNames {
 
 export enum RequestTypes {
   USER_LOGIN = 'USER_LOGIN',
+  ERROR = 'ERROR',
 }
 
 export enum Attributes {
