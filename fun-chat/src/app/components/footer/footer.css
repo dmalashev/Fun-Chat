@@ -1,0 +1,28 @@
+.footer {
+  background-color: #f5af36;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 24px;
+  padding: 10px 20px;
+}
+
+.github-link {
+  text-decoration: none;
+  color: black;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  transition: 0.3s;
+}
+
+.github-link:hover {
+  filter: invert(1);
+}
+
+.rss-logo {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
