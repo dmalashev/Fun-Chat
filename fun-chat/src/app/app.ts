@@ -26,8 +26,8 @@ export class App {
       };
     }
 
-    globalThis.addEventListener(EventNames.hashchange, () => {
-      const route = globalThis.location.hash.replace('#', '');
+    globalThis.addEventListener(EventNames.hashchange, (): void => {
+      const route: string = globalThis.location.hash.replace('#', '');
 
       if (route === PageRoutes.Login || route === PageRoutes.Chat || route === '') {
         this.redirectToCorrespondingPage();
@@ -36,7 +36,7 @@ export class App {
       }
     });
 
-    globalThis.addEventListener(EventNames.changeUserParameters, () => {
+    globalThis.addEventListener(EventNames.changeUserParameters, (): void => {
       globalThis.sessionStorage.setItem(StorageKey, JSON.stringify(this.userParameters));
       this.redirectToCorrespondingPage();
     });

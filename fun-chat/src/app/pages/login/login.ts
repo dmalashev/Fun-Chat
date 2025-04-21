@@ -113,7 +113,7 @@ export class LoginPage extends ElementCreator {
     const loginInput: Element = loginInputContainer.children[0];
     const passwordInput: Element = passwordInputContainer.children[0];
 
-    form.addEventListener(EventNames.submit, (event) => {
+    form.addEventListener(EventNames.submit, (event: SubmitEvent): void => {
       event.preventDefault();
 
       if (loginInput instanceof HTMLInputElement && passwordInput instanceof HTMLInputElement) {

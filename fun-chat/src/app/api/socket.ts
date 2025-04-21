@@ -21,11 +21,11 @@ export class Socket {
 
     this.loadingModal.addModalToPage();
 
-    this.socket.addEventListener(EventNames.open, () => {
+    this.socket.addEventListener(EventNames.open, (): void => {
       this.loadingModal.removeModalFromPage();
     });
 
-    this.socket.addEventListener(EventNames.message, (event) => {
+    this.socket.addEventListener(EventNames.message, (event: MessageEvent): void => {
       if (JSON.parse(event.data).type === RequestTypes.USER_LOGIN) {
         this.app.userParameters.isAuthenticated = true;
         globalThis.dispatchEvent(this.changeUserParametersEvent);
