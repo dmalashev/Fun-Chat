@@ -39,7 +39,7 @@ export class LoginPage extends ElementCreator {
           input.removeAttribute(Attributes.Valid);
         } else {
           errorLabel.textContent = '';
-          input.setAttribute(Attributes.Valid, 'a');
+          input.setAttribute(Attributes.Valid, '');
         }
       });
     }
@@ -65,7 +65,7 @@ export class LoginPage extends ElementCreator {
           input.removeAttribute(Attributes.Valid);
         } else {
           errorLabel.textContent = '';
-          input.setAttribute(Attributes.Valid, 'a');
+          input.setAttribute(Attributes.Valid, '');
         }
       });
     }
