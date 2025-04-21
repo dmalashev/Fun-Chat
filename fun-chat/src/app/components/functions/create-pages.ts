@@ -1,5 +1,6 @@
 import { LoginPage } from '../../pages/login/login';
 import { ChatPage } from '../../pages/chat/chat';
+import { AboutPage } from '../../pages/about/about';
 import { ErrorPage } from '../../pages/error/error';
 import { IPage } from '../../interfaces';
 import { Socket } from '../../api/socket';
@@ -15,6 +16,11 @@ export function createPages(socket: Socket): IPage[] {
     {
       route: PageRoutes.Chat,
       node: new ChatPage().node,
+    },
+
+    {
+      route: PageRoutes.About,
+      node: new AboutPage().node,
     },
 
     {

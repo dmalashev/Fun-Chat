@@ -37,5 +37,6 @@ export enum Attributes {
 export enum PageRoutes {
   Login = 'login',
   Chat = 'chat',
+  About = 'about',
   Error = 'error',
 }
