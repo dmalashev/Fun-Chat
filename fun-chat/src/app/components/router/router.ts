@@ -1,12 +1,11 @@
-import { pages } from './pages';
 import { IPage } from '../../interfaces';
 
 export class Router {
   private pages: IPage[];
   private pageContainer: HTMLElement;
 
-  constructor(pageContainer: HTMLElement) {
-    this.pages = pages;
+  constructor(pageContainer: HTMLElement, pagesArray: IPage[]) {
+    this.pages = pagesArray;
     this.pageContainer = pageContainer;
   }
 
