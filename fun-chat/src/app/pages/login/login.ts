@@ -1,6 +1,8 @@
 import './login.css';
 import { ElementCreator } from '../../utils/element-creator';
-import { HTMLTags, EventNames } from '../../enums';
+import { HTMLTags, EventNames, RequestTypes } from '../../enums';
+import { Socket } from '../../api/socket';
+import { IUserAuthenticationObject } from '../../interfaces';
 
 enum CssClasses {
   PageContainer = 'page-container',
@@ -13,8 +15,11 @@ enum CssClasses {
 }
 
 export class LoginPage extends ElementCreator {
-  constructor() {
+  private socket: Socket;
+
+  constructor(socket: Socket) {
     super(HTMLTags.div, CssClasses.PageContainer);
+    this.socket = socket;
 
     this.addContent();
   }
@@ -108,9 +113,23 @@ export class LoginPage extends ElementCreator {
     const loginInput: Element = loginInputContainer.children[0];
     const passwordInput: Element = passwordInputContainer.children[0];
 
-    form.addEventListener('submit', function (event) {
+    form.addEventListener('submit', (event) => {
       event.preventDefault();
-      console.log('submit');
+
+      if (loginInput instanceof HTMLInputElement && passwordInput instanceof HTMLInputElement) {
+        const requestBody: IUserAuthenticationObject = {
+          id: this.socket.getId(),
+          type: RequestTypes.USER_LOGIN,
+          payload: {
+            user: {
+              login: loginInput.value,
+              password: passwordInput.value,
+            },
+          },
+        };
+
+        this.socket.authenticate(requestBody);
+      }
     });
 
     form.addEventListener(EventNames.input, function (): void {

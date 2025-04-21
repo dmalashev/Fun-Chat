@@ -18,3 +18,7 @@ export enum EventNames {
   hashchange = 'hashchange',
   input = 'input',
 }
+
+export enum RequestTypes {
+  USER_LOGIN = 'USER_LOGIN',
+}
