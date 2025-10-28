@@ -15,8 +15,8 @@ export class ElementCreator {
     }
 
     if (additionalAttributes) {
-      for (const key of Object.keys(additionalAttributes)) {
-        this.node.setAttribute(key, additionalAttributes[key]);
+      for (const [key, value] of Object.entries(additionalAttributes)) {
+        this.node.setAttribute(key, value);
       }
     }
   }
