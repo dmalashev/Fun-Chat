@@ -1,7 +1,7 @@
 import { MessageModal } from '../components/message-modal/message-modal';
-import { IUserAuthenticationObject, IMessageObject } from '../interfaces';
-import { App } from '../app';
-import { EventNames, RequestTypes } from '../enums';
+import { IUserAuthenticationObject, IMessageObject } from '../types/interfaces';
+import { App } from '../app/app';
+import { EventNames, RequestTypes } from '../types/enums';
 
 const SERVER_URL: string = 'ws://localhost:4000';
 

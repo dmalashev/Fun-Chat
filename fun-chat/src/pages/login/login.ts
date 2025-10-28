@@ -1,9 +1,9 @@
 import './login.css';
 import { ElementCreator } from '../../utils/element-creator';
-import { HTMLTags, EventNames, RequestTypes, Attributes, PageRoutes } from '../../enums';
+import { HTMLTags, EventNames, RequestTypes, Attributes, PageRoutes } from '../../types/enums';
 import { Socket } from '../../api/socket';
-import { IUserAuthenticationObject } from '../../interfaces';
-import { Router } from '../../components/router/router';
+import { IUserAuthenticationObject } from '../../types/interfaces';
+import { Router } from '../../router/router';
 
 enum CssClasses {
   PageContainer = 'page-container',

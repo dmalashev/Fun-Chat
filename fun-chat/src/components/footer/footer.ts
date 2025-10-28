@@ -1,8 +1,8 @@
 import './footer.css';
 import { ElementCreator } from '../../utils/element-creator';
-import { HTMLTags } from '../../enums';
-import gitHubLogo from '../../../assets/images/github-logo.svg';
-import rssLogo from '../../../assets/images/rss-logo.svg';
+import { HTMLTags } from '../../types/enums';
+import gitHubLogo from '../../assets/images/github-logo.svg';
+import rssLogo from '../../assets/images/rss-logo.svg';
 
 enum CssClasses {
   Footer = 'footer',

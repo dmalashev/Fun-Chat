@@ -1,4 +1,4 @@
-import { HTMLTags } from '../enums';
+import { HTMLTags } from '../types/enums';
 
 export class ElementCreator {
   public node: HTMLElement;

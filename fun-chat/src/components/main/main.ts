@@ -1,6 +1,6 @@
 import './main.css';
 import { ElementCreator } from '../../utils/element-creator';
-import { HTMLTags } from '../../enums';
+import { HTMLTags } from '../../types/enums';
 
 enum CssClasses {
   Main = 'main',

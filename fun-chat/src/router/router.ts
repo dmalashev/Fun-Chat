@@ -1,5 +1,5 @@
-import { IPage } from '../../interfaces';
-import { PageRoutes } from '../../enums';
+import { IPage } from '../types/interfaces';
+import { PageRoutes } from '../types/enums';
 
 export class Router {
   private pages: IPage[];

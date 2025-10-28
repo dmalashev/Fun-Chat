@@ -3,7 +3,7 @@ import { ElementCreator } from '../../utils/element-creator';
 import { Header } from '../../components/header/header';
 import { Main } from '../../components/main/main';
 import { Footer } from '../../components/footer/footer';
-import { HTMLTags } from '../../enums';
+import { HTMLTags } from '../../types/enums';
 
 enum CssClasses {
   PageContainer = 'page-container',

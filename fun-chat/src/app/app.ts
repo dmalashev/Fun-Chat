@@ -1,8 +1,8 @@
-import { Router } from './components/router/router';
-import { EventNames, PageRoutes } from './enums';
-import { Socket } from './api/socket';
-import { createPages } from './components/functions/create-pages';
-import { IUserParameters } from './interfaces';
+import { Router } from '../router/router';
+import { EventNames, PageRoutes } from '../types/enums';
+import { Socket } from '../api/socket';
+import { createPages } from '../router/create-pages';
+import { IUserParameters } from '../types/interfaces';
 
 const StorageKey: string = 'FC_USER_PARAMS';
 

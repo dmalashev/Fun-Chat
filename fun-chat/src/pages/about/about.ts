@@ -1,7 +1,7 @@
 import './about.css';
 import { ElementCreator } from '../../utils/element-creator';
-import { EventNames, HTMLTags } from '../../enums';
-import { Router } from '../../components/router/router';
+import { EventNames, HTMLTags } from '../../types/enums';
+import { Router } from '../../router/router';
 
 enum CssClasses {
   PageContainer = 'page-container',

@@ -1,6 +1,6 @@
 import './header.css';
 import { ElementCreator } from '../../utils/element-creator';
-import { HTMLTags } from '../../enums';
+import { HTMLTags } from '../../types/enums';
 
 enum CssClasses {
   Header = 'header',

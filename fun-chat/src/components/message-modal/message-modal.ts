@@ -1,6 +1,6 @@
 import './message-modal.css';
 import { ElementCreator } from '../../utils/element-creator';
-import { HTMLTags, EventNames } from '../../enums';
+import { HTMLTags, EventNames } from '../../types/enums';
 
 enum CssClasses {
   ModalWrapper = 'modal-wrapper',
