@@ -6,7 +6,6 @@ import { Footer } from '../../components/footer/footer';
 import { HTMLTags } from '../../types/enums';
 
 enum CssClasses {
-  PageContainer = 'page-container',
   ChatPageWrapper = 'chat-page-wrapper',
 }
 

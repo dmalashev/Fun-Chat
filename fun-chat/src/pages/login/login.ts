@@ -6,8 +6,8 @@ import { IUserAuthenticationObject } from '../../types/interfaces';
 import { Router } from '../../router/router';
 
 enum CssClasses {
-  PageContainer = 'page-container',
-  ContentWrapper = 'content-wrapper',
+  // PageContainer = 'page-container',
+  LoginPageWrapper = 'login-page-wrapper',
   Input = 'input',
   Label = 'label',
   ErrorLabel = 'error-label',
@@ -20,7 +20,7 @@ export class LoginPage extends ElementCreator {
   private router: Router;
 
   constructor(socket: Socket, router: Router) {
-    super(HTMLTags.div, CssClasses.PageContainer);
+    super(HTMLTags.div, CssClasses.LoginPageWrapper);
     this.socket = socket;
     this.router = router;
 
@@ -153,9 +153,9 @@ export class LoginPage extends ElementCreator {
   }
 
   private addContent(): void {
-    const contentWrapper: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.ContentWrapper).node;
+    // const contentWrapper: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.LoginPageWrapper).node;
 
-    contentWrapper.append(this.addForm(), this.addAboutButton());
-    this.node.append(contentWrapper);
+    this.node.append(this.addForm(), this.addAboutButton());
+    // this.node.append(contentWrapper);
   }
 }

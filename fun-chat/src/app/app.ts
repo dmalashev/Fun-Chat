@@ -1,9 +1,14 @@
 import { Router } from '../router/router';
-import { EventNames, PageRoutes } from '../types/enums';
+import { EventNames, HTMLTags, PageRoutes } from '../types/enums';
 import { Socket } from '../api/socket';
 import { createPages } from '../router/create-pages';
 import { IUserParameters } from '../types/interfaces';
 import { STORAGE_KEY } from '../constants/app';
+import { ElementCreator } from '../utils/element-creator';
+
+enum CssClasses {
+  PageContainer = 'page-container',
+}
 
 export class App {
   private router: Router;
@@ -12,7 +17,11 @@ export class App {
 
   constructor() {
     this.socket = new Socket(this);
-    this.router = new Router(document.body);
+
+    const pageContainer = new ElementCreator(HTMLTags.div, CssClasses.PageContainer).node;
+    document.body.append(pageContainer);
+
+    this.router = new Router(pageContainer);
     this.router.setPages(createPages(this.socket, this.router));
 
     const storageData: string | null = globalThis.sessionStorage.getItem(STORAGE_KEY);
