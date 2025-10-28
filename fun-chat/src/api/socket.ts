@@ -2,8 +2,7 @@ import { MessageModal } from '../components/message-modal/message-modal';
 import { IUserAuthenticationObject, IMessageObject } from '../types/interfaces';
 import { App } from '../app/app';
 import { EventNames, RequestTypes } from '../types/enums';
-
-const SERVER_URL: string = 'ws://localhost:4000';
+import { SERVER_URL } from '../constants/api';
 
 export class Socket {
   private socket: WebSocket;
