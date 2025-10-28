@@ -3,8 +3,7 @@ import { EventNames, PageRoutes } from '../types/enums';
 import { Socket } from '../api/socket';
 import { createPages } from '../router/create-pages';
 import { IUserParameters } from '../types/interfaces';
-
-const StorageKey: string = 'FC_USER_PARAMS';
+import { STORAGE_KEY } from '../constants/app';
 
 export class App {
   private router: Router;
@@ -16,7 +15,7 @@ export class App {
     this.router = new Router(document.body);
     this.router.setPages(createPages(this.socket, this.router));
 
-    const storageData: string | null = globalThis.sessionStorage.getItem(StorageKey);
+    const storageData: string | null = globalThis.sessionStorage.getItem(STORAGE_KEY);
     if (storageData) {
       const userParameters: IUserParameters = JSON.parse(storageData);
 
@@ -38,7 +37,7 @@ export class App {
     });
 
     globalThis.addEventListener(EventNames.changeUserParameters, (): void => {
-      globalThis.sessionStorage.setItem(StorageKey, JSON.stringify(this.userParameters));
+      globalThis.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(this.userParameters));
       this.redirectToCorrespondingPage();
     });
   }
