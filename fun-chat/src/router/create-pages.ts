@@ -12,12 +12,12 @@ export function createPages(app: App, socket: Socket, router: Router): IPage[] {
   return [
     {
       route: PageRoutes.Login,
-      node: new LoginPage(socket, router).node,
+      node: new LoginPage(app, socket, router).node,
     },
 
     {
       route: PageRoutes.Chat,
-      node: new ChatPage(app).node,
+      node: new ChatPage(app, socket).node,
     },
 
     {

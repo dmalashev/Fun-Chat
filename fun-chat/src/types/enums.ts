@@ -26,6 +26,7 @@ export enum EventNames {
 
 export enum RequestTypes {
   USER_LOGIN = 'USER_LOGIN',
+  USER_LOGOUT = 'USER_LOGOUT',
   ERROR = 'ERROR',
 }
 

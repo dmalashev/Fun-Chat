@@ -4,6 +4,7 @@ import { HTMLTags, EventNames, RequestTypes, Attributes, PageRoutes } from '../.
 import { Socket } from '../../api/socket';
 import { IUserAuthenticationObject } from '../../types/interfaces';
 import { Router } from '../../router/router';
+import { App } from '../../app/app';
 
 enum CssClasses {
   // PageContainer = 'page-container',
@@ -16,11 +17,13 @@ enum CssClasses {
 }
 
 export class LoginPage extends ElementCreator {
+  private app: App;
   private socket: Socket;
   private router: Router;
 
-  constructor(socket: Socket, router: Router) {
+  constructor(app: App, socket: Socket, router: Router) {
     super(HTMLTags.div, CssClasses.LoginPageWrapper);
+    this.app = app;
     this.socket = socket;
     this.router = router;
 
@@ -136,6 +139,8 @@ export class LoginPage extends ElementCreator {
             },
           },
         };
+
+        this.app.temporalUserParameters = { isLogined: true, login: loginInput.value, password: passwordInput.value };
 
         this.socket.authenticate(requestBody);
       }

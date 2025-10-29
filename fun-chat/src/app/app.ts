@@ -14,6 +14,7 @@ export class App {
   private router: Router;
   private socket: Socket;
   public userParameters: IUserParameters;
+  public temporalUserParameters: IUserParameters;
 
   constructor() {
     const storageData: string | null = globalThis.sessionStorage.getItem(STORAGE_KEY);
@@ -22,10 +23,7 @@ export class App {
 
       this.userParameters = userParameters;
     } else {
-      this.userParameters = {
-        isLogined: false,
-        login: '',
-      };
+      this.userParameters = this.getClearUserParameters();
     }
 
     this.socket = new Socket(this);
@@ -35,6 +33,8 @@ export class App {
 
     this.router = new Router(pageContainer);
     this.router.setPages(createPages(this, this.socket, this.router));
+
+    this.temporalUserParameters = this.getClearUserParameters();
 
     globalThis.addEventListener(EventNames.hashchange, (): void => {
       const route: string = globalThis.location.hash.replace('#', '');
@@ -47,7 +47,16 @@ export class App {
     });
 
     globalThis.addEventListener(EventNames.changeUserParameters, (): void => {
-      globalThis.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(this.userParameters));
+      if (
+        this.userParameters.isLogined === false &&
+        this.userParameters.login === '' &&
+        this.userParameters.password === ''
+      ) {
+        globalThis.sessionStorage.removeItem(STORAGE_KEY);
+      } else {
+        globalThis.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(this.userParameters));
+      }
+
       this.redirectToCorrespondingPage();
     });
   }
@@ -58,6 +67,14 @@ export class App {
     } else {
       this.router.redirect(PageRoutes.Login);
     }
+  }
+
+  public getClearUserParameters(): IUserParameters {
+    return {
+      isLogined: false,
+      login: '',
+      password: '',
+    };
   }
 
   public start(): void {

@@ -28,4 +28,5 @@ export interface IMessageObject {
 export interface IUserParameters {
   isLogined: boolean;
   login: string;
+  password: string;
 }

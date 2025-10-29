@@ -29,12 +29,28 @@ export class Socket {
       const messageObject: IMessageObject = JSON.parse(event.data);
       console.log('receive message:', messageObject);
 
-      if (messageObject.type === RequestTypes.USER_LOGIN) {
-        this.app.userParameters = messageObject.payload.user;
-        globalThis.dispatchEvent(this.changeUserParametersEvent);
-      } else if (messageObject.type === RequestTypes.ERROR) {
-        this.messageModal.addErrorModalToPage(messageObject.payload.error);
+      switch (messageObject.type) {
+        case RequestTypes.USER_LOGIN: {
+          // this.app.userParameters = messageObject.payload.user;
+          this.app.userParameters = this.app.temporalUserParameters;
+          globalThis.dispatchEvent(this.changeUserParametersEvent);
+
+          break;
+        }
+        case RequestTypes.USER_LOGOUT: {
+          this.app.userParameters = this.app.getClearUserParameters();
+          globalThis.dispatchEvent(this.changeUserParametersEvent);
+
+          break;
+        }
+        case RequestTypes.ERROR: {
+          this.messageModal.addErrorModalToPage(messageObject.payload.error);
+
+          break;
+        }
       }
+
+      this.app.temporalUserParameters = this.app.getClearUserParameters();
     });
   }
 
@@ -44,6 +60,24 @@ export class Socket {
 
   public authenticate(body: IUserAuthenticationObject): void {
     const stringifiedBody: string = JSON.stringify(body);
+    this.socket.send(stringifiedBody);
+    console.log('sent:', body);
+  }
+
+  public logout(): void {
+    const body = {
+      id: this.getId(),
+      type: RequestTypes.USER_LOGOUT,
+      payload: {
+        user: {
+          login: this.app.userParameters.login,
+          password: this.app.userParameters.password,
+        },
+      },
+    };
+
+    const stringifiedBody: string = JSON.stringify(body);
+
     this.socket.send(stringifiedBody);
     console.log('sent:', body);
   }
