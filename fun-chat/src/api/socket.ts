@@ -31,7 +31,6 @@ export class Socket {
 
       switch (messageObject.type) {
         case RequestTypes.USER_LOGIN: {
-          // this.app.userParameters = messageObject.payload.user;
           this.app.userParameters = this.app.temporalUserParameters;
           globalThis.dispatchEvent(this.changeUserParametersEvent);
 

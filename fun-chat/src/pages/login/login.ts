@@ -7,7 +7,6 @@ import { Router } from '../../router/router';
 import { App } from '../../app/app';
 
 enum CssClasses {
-  // PageContainer = 'page-container',
   LoginPageWrapper = 'login-page-wrapper',
   Input = 'input',
   Label = 'label',
@@ -158,9 +157,6 @@ export class LoginPage extends ElementCreator {
   }
 
   private addContent(): void {
-    // const contentWrapper: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.LoginPageWrapper).node;
-
     this.node.append(this.addForm(), this.addAboutButton());
-    // this.node.append(contentWrapper);
   }
 }
