@@ -21,11 +21,11 @@ export class Header extends ElementCreator {
     this.socket = socket;
 
     this.addLogo();
-    this.addUserName(this.app.userParameters.login);
+    const userName: HTMLElement = this.addUserName(this.app.userParameters.login);
     this.addLogOutButton();
 
     globalThis.addEventListener(EventNames.changeUserParameters, (): void => {
-      this.addUserName(this.app.userParameters.login);
+      userName.textContent = `Logged in: ${this.app.userParameters.login}`;
     });
   }
 
@@ -34,9 +34,10 @@ export class Header extends ElementCreator {
     this.node.append(logo);
   }
 
-  private addUserName(login: string): void {
+  private addUserName(login: string): HTMLElement {
     const userName: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.UserName, `Logged in: ${login}`).node;
     this.node.append(userName);
+    return userName;
   }
 
   private addLogOutButton(): void {
