@@ -53,14 +53,26 @@ export class Socket {
     });
   }
 
-  public getId(): string {
+  private getId(): string {
     return (this.idCounter++).toString();
   }
 
-  public authenticate(body: IUserAuthenticationObject): void {
-    const stringifiedBody: string = JSON.stringify(body);
+  public authenticate(login: string, password: string): void {
+    const requestBody: IUserAuthenticationObject = {
+      id: this.getId(),
+      type: RequestTypes.USER_LOGIN,
+      payload: {
+        user: {
+          login: login,
+          password: password,
+        },
+      },
+    };
+
+    const stringifiedBody: string = JSON.stringify(requestBody);
+
     this.socket.send(stringifiedBody);
-    console.log('sent:', body);
+    console.log('sent:', stringifiedBody);
   }
 
   public logout(): void {

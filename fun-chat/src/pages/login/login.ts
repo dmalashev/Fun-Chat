@@ -1,8 +1,8 @@
 import './login.css';
 import { ElementCreator } from '../../utils/element-creator';
-import { HTMLTags, EventNames, RequestTypes, Attributes, PageRoutes } from '../../types/enums';
+import { HTMLTags, EventNames, Attributes, PageRoutes } from '../../types/enums';
 import { Socket } from '../../api/socket';
-import { IUserAuthenticationObject } from '../../types/interfaces';
+// import { IUserAuthenticationObject } from '../../types/interfaces';
 import { Router } from '../../router/router';
 import { App } from '../../app/app';
 
@@ -128,20 +128,9 @@ export class LoginPage extends ElementCreator {
       event.preventDefault();
 
       if (loginInput instanceof HTMLInputElement && passwordInput instanceof HTMLInputElement) {
-        const requestBody: IUserAuthenticationObject = {
-          id: this.socket.getId(),
-          type: RequestTypes.USER_LOGIN,
-          payload: {
-            user: {
-              login: loginInput.value,
-              password: passwordInput.value,
-            },
-          },
-        };
-
         this.app.temporalUserParameters = { isLogined: true, login: loginInput.value, password: passwordInput.value };
 
-        this.socket.authenticate(requestBody);
+        this.socket.authenticate(loginInput.value, passwordInput.value);
       }
     });
 
