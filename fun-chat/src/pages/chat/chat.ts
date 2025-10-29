@@ -4,6 +4,7 @@ import { Header } from '../../components/header/header';
 import { Main } from '../../components/main/main';
 import { Footer } from '../../components/footer/footer';
 import { HTMLTags } from '../../types/enums';
+import { App } from '../../app/app';
 
 enum CssClasses {
   ChatPageWrapper = 'chat-page-wrapper',
@@ -14,9 +15,9 @@ export class ChatPage extends ElementCreator {
   private main: Main;
   private footer: Footer;
 
-  constructor() {
+  constructor(app: App) {
     super(HTMLTags.div, CssClasses.ChatPageWrapper);
-    this.header = new Header();
+    this.header = new Header(app);
     this.main = new Main();
     this.footer = new Footer();
 

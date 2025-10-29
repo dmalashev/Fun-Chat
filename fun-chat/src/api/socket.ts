@@ -22,13 +22,15 @@ export class Socket {
 
     this.socket.addEventListener(EventNames.open, (): void => {
       this.messageModal.removeModalFromPage();
+      console.log('Connection has opened');
     });
 
     this.socket.addEventListener(EventNames.message, (event: MessageEvent): void => {
       const messageObject: IMessageObject = JSON.parse(event.data);
+      console.log('receive message:', messageObject);
 
       if (messageObject.type === RequestTypes.USER_LOGIN) {
-        this.app.userParameters.isAuthenticated = true;
+        this.app.userParameters = messageObject.payload.user;
         globalThis.dispatchEvent(this.changeUserParametersEvent);
       } else if (messageObject.type === RequestTypes.ERROR) {
         this.messageModal.addErrorModalToPage(messageObject.payload.error);
@@ -43,5 +45,6 @@ export class Socket {
   public authenticate(body: IUserAuthenticationObject): void {
     const stringifiedBody: string = JSON.stringify(body);
     this.socket.send(stringifiedBody);
+    console.log('sent:', body);
   }
 }

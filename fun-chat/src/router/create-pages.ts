@@ -6,8 +6,9 @@ import { IPage } from '../types/interfaces';
 import { Socket } from '../api/socket';
 import { PageRoutes } from '../types/enums';
 import { Router } from './router';
+import { App } from '../app/app';
 
-export function createPages(socket: Socket, router: Router): IPage[] {
+export function createPages(app: App, socket: Socket, router: Router): IPage[] {
   return [
     {
       route: PageRoutes.Login,
@@ -16,7 +17,7 @@ export function createPages(socket: Socket, router: Router): IPage[] {
 
     {
       route: PageRoutes.Chat,
-      node: new ChatPage().node,
+      node: new ChatPage(app).node,
     },
 
     {

@@ -21,9 +21,11 @@ export interface IMessageObject {
   type: RequestTypes;
   payload: {
     error: string;
+    user: IUserParameters;
   };
 }
 
 export interface IUserParameters {
-  isAuthenticated: boolean;
+  isLogined: boolean;
+  login: string;
 }

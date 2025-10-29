@@ -16,14 +16,6 @@ export class App {
   public userParameters: IUserParameters;
 
   constructor() {
-    this.socket = new Socket(this);
-
-    const pageContainer = new ElementCreator(HTMLTags.div, CssClasses.PageContainer).node;
-    document.body.append(pageContainer);
-
-    this.router = new Router(pageContainer);
-    this.router.setPages(createPages(this.socket, this.router));
-
     const storageData: string | null = globalThis.sessionStorage.getItem(STORAGE_KEY);
     if (storageData) {
       const userParameters: IUserParameters = JSON.parse(storageData);
@@ -31,9 +23,18 @@ export class App {
       this.userParameters = userParameters;
     } else {
       this.userParameters = {
-        isAuthenticated: false,
+        isLogined: false,
+        login: '',
       };
     }
+
+    this.socket = new Socket(this);
+
+    const pageContainer = new ElementCreator(HTMLTags.div, CssClasses.PageContainer).node;
+    document.body.append(pageContainer);
+
+    this.router = new Router(pageContainer);
+    this.router.setPages(createPages(this, this.socket, this.router));
 
     globalThis.addEventListener(EventNames.hashchange, (): void => {
       const route: string = globalThis.location.hash.replace('#', '');
@@ -52,7 +53,7 @@ export class App {
   }
 
   private redirectToCorrespondingPage(): void {
-    if (this.userParameters.isAuthenticated) {
+    if (this.userParameters.isLogined) {
       this.router.redirect(PageRoutes.Chat);
     } else {
       this.router.redirect(PageRoutes.Login);
