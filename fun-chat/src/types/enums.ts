@@ -23,12 +23,14 @@ export enum EventNames {
   open = 'open',
   submit = 'submit',
   updateActiveUsers = 'updateActiveUsers',
+  updateInactiveUsers = 'updateInactiveUsers',
 }
 
 export enum RequestTypes {
   USER_LOGIN = 'USER_LOGIN',
   USER_LOGOUT = 'USER_LOGOUT',
   USER_ACTIVE = 'USER_ACTIVE',
+  USER_INACTIVE = 'USER_INACTIVE',
   ERROR = 'ERROR',
 }
 

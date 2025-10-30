@@ -16,6 +16,7 @@ export class App {
   public userParameters: IUserParameters;
   public temporalUserParameters: IUserParameters;
   public activeUsers: IUser[];
+  public inactiveUsers: IUser[];
 
   constructor() {
     this.socket = new Socket(this);
@@ -43,6 +44,7 @@ export class App {
     this.router.setPages(createPages(this, this.socket, this.router));
 
     this.activeUsers = [];
+    this.inactiveUsers = [];
 
     globalThis.addEventListener(EventNames.hashchange, (): void => {
       const route: string = globalThis.location.hash.replace('#', '');

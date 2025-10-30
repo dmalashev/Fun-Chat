@@ -25,12 +25,19 @@ export class Main extends ElementCreator {
     globalThis.addEventListener(EventNames.changeUserParameters, (): void => {
       if (this.app.userParameters.isLogined) {
         this.socket.getAuthenticatedUsers();
+        this.socket.getUnauthorizedUsers();
       }
     });
 
     globalThis.addEventListener(EventNames.updateActiveUsers, (): void => {
       for (const user of this.app.activeUsers) {
         this.addUserToList(user, true);
+      }
+    });
+
+    globalThis.addEventListener(EventNames.updateInactiveUsers, (): void => {
+      for (const user of this.app.inactiveUsers) {
+        this.addUserToList(user, false);
       }
     });
   }

@@ -12,6 +12,7 @@ export class Socket {
   private app: App;
   private changeUserParametersEvent: Event;
   private updateActiveUsersEvent: Event;
+  private updateInactiveUsersEvent: Event;
 
   constructor(app: App) {
     this.socket = new WebSocket(SERVER_URL);
@@ -21,6 +22,7 @@ export class Socket {
     this.app = app;
     this.changeUserParametersEvent = new Event(EventNames.changeUserParameters);
     this.updateActiveUsersEvent = new Event(EventNames.updateActiveUsers);
+    this.updateInactiveUsersEvent = new Event(EventNames.updateInactiveUsers);
 
     this.messageModal.addLoadingModalToPage();
 
@@ -50,6 +52,12 @@ export class Socket {
         case RequestTypes.USER_ACTIVE: {
           this.app.activeUsers = messageObject.payload.users;
           globalThis.dispatchEvent(this.updateActiveUsersEvent);
+
+          break;
+        }
+        case RequestTypes.USER_INACTIVE: {
+          this.app.inactiveUsers = messageObject.payload.users;
+          globalThis.dispatchEvent(this.updateInactiveUsersEvent);
 
           break;
         }
@@ -120,6 +128,19 @@ export class Socket {
     const requestBody: IUserList = {
       id: this.getId(),
       type: RequestTypes.USER_ACTIVE,
+      payload: null,
+    };
+
+    const stringifiedBody: string = JSON.stringify(requestBody);
+
+    this.socket.send(stringifiedBody);
+    console.log('sent:', stringifiedBody);
+  }
+
+  public getUnauthorizedUsers(): void {
+    const requestBody: IUserList = {
+      id: this.getId(),
+      type: RequestTypes.USER_INACTIVE,
       payload: null,
     };
 
