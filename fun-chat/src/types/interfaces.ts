@@ -16,12 +16,24 @@ export interface IUserAuthenticationObject {
   };
 }
 
+export interface IUserList {
+  id: string;
+  type: RequestTypes;
+  payload: null;
+}
+
+export interface IUser {
+  isLogined: boolean;
+  login: string;
+}
+
 export interface IMessageObject {
   id: string;
   type: RequestTypes;
   payload: {
     error: string;
     user: IUserParameters;
+    users: IUser[];
   };
 }
 

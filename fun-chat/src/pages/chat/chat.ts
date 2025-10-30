@@ -19,7 +19,7 @@ export class ChatPage extends ElementCreator {
   constructor(app: App, socket: Socket) {
     super(HTMLTags.div, CssClasses.ChatPageWrapper);
     this.header = new Header(app, socket);
-    this.main = new Main();
+    this.main = new Main(app, socket);
     this.footer = new Footer();
 
     this.node.append(this.header.node, this.main.node, this.footer.node);

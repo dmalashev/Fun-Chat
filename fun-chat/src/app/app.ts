@@ -2,7 +2,7 @@ import { Router } from '../router/router';
 import { EventNames, HTMLTags, PageRoutes } from '../types/enums';
 import { Socket } from '../api/socket';
 import { createPages } from '../router/create-pages';
-import { IUserParameters } from '../types/interfaces';
+import { IUser, IUserParameters } from '../types/interfaces';
 import { STORAGE_KEY } from '../constants/app';
 import { ElementCreator } from '../utils/element-creator';
 
@@ -15,18 +15,26 @@ export class App {
   private socket: Socket;
   public userParameters: IUserParameters;
   public temporalUserParameters: IUserParameters;
+  public activeUsers: IUser[];
 
   constructor() {
+    this.socket = new Socket(this);
+
+    this.userParameters = this.getClearUserParameters();
+    this.temporalUserParameters = this.getClearUserParameters();
+
     const storageData: string | null = globalThis.sessionStorage.getItem(STORAGE_KEY);
     if (storageData) {
       const userParameters: IUserParameters = JSON.parse(storageData);
 
-      this.userParameters = userParameters;
-    } else {
-      this.userParameters = this.getClearUserParameters();
-    }
+      // this.userParameters = userParameters;
 
-    this.socket = new Socket(this);
+      this.temporalUserParameters = userParameters;
+      this.socket.authenticate(userParameters.login, userParameters.password);
+    }
+    // else {
+    //   this.userParameters = this.getClearUserParameters();
+    // }
 
     const pageContainer = new ElementCreator(HTMLTags.div, CssClasses.PageContainer).node;
     document.body.append(pageContainer);
@@ -34,7 +42,7 @@ export class App {
     this.router = new Router(pageContainer);
     this.router.setPages(createPages(this, this.socket, this.router));
 
-    this.temporalUserParameters = this.getClearUserParameters();
+    this.activeUsers = [];
 
     globalThis.addEventListener(EventNames.hashchange, (): void => {
       const route: string = globalThis.location.hash.replace('#', '');

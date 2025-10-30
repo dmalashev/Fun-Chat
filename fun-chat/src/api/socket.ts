@@ -1,5 +1,5 @@
 import { MessageModal } from '../components/message-modal/message-modal';
-import { IUserAuthenticationObject, IMessageObject } from '../types/interfaces';
+import { IUserAuthenticationObject, IMessageObject, IUserList } from '../types/interfaces';
 import { App } from '../app/app';
 import { EventNames, RequestTypes } from '../types/enums';
 import { SERVER_URL } from '../constants/api';
@@ -8,20 +8,25 @@ export class Socket {
   private socket: WebSocket;
   private messageModal: MessageModal;
   private idCounter: number;
+  public isOpen: boolean;
   private app: App;
   private changeUserParametersEvent: Event;
+  private updateActiveUsersEvent: Event;
 
   constructor(app: App) {
     this.socket = new WebSocket(SERVER_URL);
     this.messageModal = new MessageModal();
     this.idCounter = 0;
+    this.isOpen = false;
     this.app = app;
     this.changeUserParametersEvent = new Event(EventNames.changeUserParameters);
+    this.updateActiveUsersEvent = new Event(EventNames.updateActiveUsers);
 
     this.messageModal.addLoadingModalToPage();
 
     this.socket.addEventListener(EventNames.open, (): void => {
       this.messageModal.removeModalFromPage();
+      this.isOpen = true;
       console.log('Connection has opened');
     });
 
@@ -39,6 +44,12 @@ export class Socket {
         case RequestTypes.USER_LOGOUT: {
           this.app.userParameters = this.app.getClearUserParameters();
           globalThis.dispatchEvent(this.changeUserParametersEvent);
+
+          break;
+        }
+        case RequestTypes.USER_ACTIVE: {
+          this.app.activeUsers = messageObject.payload.users;
+          globalThis.dispatchEvent(this.updateActiveUsersEvent);
 
           break;
         }
@@ -71,7 +82,19 @@ export class Socket {
 
     const stringifiedBody: string = JSON.stringify(requestBody);
 
-    this.socket.send(stringifiedBody);
+    const timerId = setInterval((): void => {
+      try {
+        this.socket.send(stringifiedBody);
+        clearInterval(timerId);
+      } catch (error: unknown) {
+        if (!(error instanceof Error) || !(error.name === 'InvalidStateError')) {
+          console.log('It is ok error');
+        } else {
+          throw error;
+        }
+      }
+    }, 10);
+
     console.log('sent:', stringifiedBody);
   }
 
@@ -91,5 +114,18 @@ export class Socket {
 
     this.socket.send(stringifiedBody);
     console.log('sent:', body);
+  }
+
+  public getAuthenticatedUsers(): void {
+    const requestBody: IUserList = {
+      id: this.getId(),
+      type: RequestTypes.USER_ACTIVE,
+      payload: null,
+    };
+
+    const stringifiedBody: string = JSON.stringify(requestBody);
+
+    this.socket.send(stringifiedBody);
+    console.log('sent:', stringifiedBody);
   }
 }
