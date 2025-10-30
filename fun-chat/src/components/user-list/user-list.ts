@@ -1,0 +1,46 @@
+import './user-list.css';
+import { App } from '../../app/app';
+import { HTMLTags } from '../../types/enums';
+import { IUser } from '../../types/interfaces';
+import { ElementCreator } from '../../utils/element-creator';
+
+enum CssClasses {
+  UserCell = 'user-cell',
+}
+
+export class UserList extends ElementCreator {
+  private app: App;
+
+  constructor(app: App) {
+    super(HTMLTags.div);
+    this.app = app;
+  }
+
+  private addUserToList(user: IUser, isActive: boolean): void {
+    const userCell: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.UserCell, user.login).node;
+    if (isActive) {
+      userCell.classList.add('active');
+    } else {
+      userCell.classList.add('inactive');
+    }
+    this.node.append(userCell);
+  }
+
+  public updateUserList(): void {
+    while (this.node.firstChild) {
+      this.node.firstChild.remove();
+    }
+
+    for (const user of this.app.activeUsers) {
+      if (user.login === this.app.userParameters.login) {
+        continue;
+      }
+
+      this.addUserToList(user, true);
+    }
+
+    for (const user of this.app.inactiveUsers) {
+      this.addUserToList(user, false);
+    }
+  }
+}

@@ -3,28 +3,3 @@
   justify-content: center;
   align-items: center;
 }
-
-.user-cell {
-  border: 1px solid black;
-  position: relative;
-  padding: 0 10px 0 30px;
-}
-
-.user-cell::before {
-  content: '';
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  left: 10px;
-  border-radius: 10px;
-}
-
-.user-cell.active::before {
-  background-color: green;
-}
-
-.user-cell.inactive::before {
-  background-color: red;
-}
