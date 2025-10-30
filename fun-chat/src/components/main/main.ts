@@ -30,15 +30,11 @@ export class Main extends ElementCreator {
     });
 
     globalThis.addEventListener(EventNames.updateActiveUsers, (): void => {
-      for (const user of this.app.activeUsers) {
-        this.addUserToList(user, true);
-      }
+      this.updateUserList();
     });
 
     globalThis.addEventListener(EventNames.updateInactiveUsers, (): void => {
-      for (const user of this.app.inactiveUsers) {
-        this.addUserToList(user, false);
-      }
+      this.updateUserList();
     });
   }
 
@@ -56,5 +52,19 @@ export class Main extends ElementCreator {
       userCell.classList.add('inactive');
     }
     this.userList.append(userCell);
+  }
+
+  private updateUserList(): void {
+    while (this.userList.firstChild) {
+      this.userList.firstChild.remove();
+    }
+
+    for (const user of this.app.activeUsers) {
+      this.addUserToList(user, true);
+    }
+
+    for (const user of this.app.inactiveUsers) {
+      this.addUserToList(user, false);
+    }
   }
 }
