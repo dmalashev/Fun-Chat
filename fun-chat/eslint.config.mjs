@@ -18,6 +18,7 @@ export default tseslint.config(
 
     rules: {
       'unicorn/better-regex': 'warn',
+      'unicorn/no-null': 'off',
     },
   },
 );
