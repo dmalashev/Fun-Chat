@@ -4,6 +4,7 @@ import { EventNames, HTMLTags } from '../../types/enums';
 import { Socket } from '../../api/socket';
 import { App } from '../../app/app';
 import { UserList } from '../user-list/user-list';
+import { DialogField } from '../dialog-field/dialog-field';
 
 enum CssClasses {
   Main = 'main',
@@ -14,6 +15,7 @@ export class Main extends ElementCreator {
   private app: App;
   private socket: Socket;
   private userList: UserList;
+  private dialogField: DialogField;
 
   constructor(app: App, socket: Socket) {
     super(HTMLTags.main, CssClasses.Main);
@@ -22,6 +24,9 @@ export class Main extends ElementCreator {
 
     this.userList = new UserList(app);
     this.node.append(this.userList.node);
+
+    this.dialogField = new DialogField();
+    this.node.append(this.dialogField.node);
 
     globalThis.addEventListener(EventNames.changeUserParameters, (): void => {
       if (this.app.userParameters.isLogined) {
