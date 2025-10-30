@@ -60,6 +60,10 @@ export class Main extends ElementCreator {
     }
 
     for (const user of this.app.activeUsers) {
+      if (user.login === this.app.userParameters.login) {
+        continue;
+      }
+
       this.addUserToList(user, true);
     }
 
