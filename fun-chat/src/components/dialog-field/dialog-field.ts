@@ -3,6 +3,9 @@ import { HTMLTags } from '../../types/enums';
 import { ElementCreator } from '../../utils/element-creator';
 import { App } from '../../app/app';
 import { UserName } from '../user-name/user-name';
+import { Socket } from '../../api/socket';
+import { MessagesField } from '../messages-field/messages-field';
+import { DialogInterface } from '../dialog-interface/dialog-interface';
 
 enum CssClasses {
   DialogField = 'dialog-field',
@@ -10,23 +13,17 @@ enum CssClasses {
 
 export class DialogField extends ElementCreator {
   private userName: UserName;
+  private messageField: MessagesField;
+  private dialogInterface: DialogInterface;
 
-  constructor(app: App) {
+  constructor(app: App, socket: Socket) {
     super(HTMLTags.div, CssClasses.DialogField);
     this.userName = new UserName(app);
+    this.messageField = new MessagesField();
+    this.dialogInterface = new DialogInterface(socket);
 
     this.node.append(this.userName.node);
-    this.addMessagesField();
-    this.addInterface();
-  }
-
-  private addMessagesField(): void {
-    const messagesField: HTMLElement = new ElementCreator(HTMLTags.div, undefined, 'The Field for messages').node;
-    this.node.append(messagesField);
-  }
-
-  private addInterface(): void {
-    const interfaceContainer: HTMLElement = new ElementCreator(HTMLTags.div, undefined, 'Interface').node;
-    this.node.append(interfaceContainer);
+    this.node.append(this.messageField.node);
+    this.node.append(this.dialogInterface.node);
   }
 }
