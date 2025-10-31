@@ -2,6 +2,15 @@
   border: 1px solid black;
   position: relative;
   padding: 0 10px 0 30px;
+  cursor: pointer;
+}
+
+.user-cell:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.user-cell:active {
+  background-color: rgba(0, 0, 0, 0.3);
 }
 
 .user-cell::before {
