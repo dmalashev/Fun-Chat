@@ -2,7 +2,7 @@ import { Router } from '../router/router';
 import { EventNames, HTMLTags, PageRoutes } from '../types/enums';
 import { Socket } from '../api/socket';
 import { createPages } from '../router/create-pages';
-import { IUser, IUserParameters } from '../types/interfaces';
+import { IMessage, IUser, IUserParameters } from '../types/interfaces';
 import { STORAGE_KEY } from '../constants/app';
 import { ElementCreator } from '../utils/element-creator';
 
@@ -17,6 +17,7 @@ export class App {
   public temporalUserParameters: IUserParameters;
   public activeUsers: IUser[];
   public inactiveUsers: IUser[];
+  public messages: IMessage[];
 
   constructor() {
     this.socket = new Socket(this);
@@ -45,6 +46,8 @@ export class App {
 
     this.activeUsers = [];
     this.inactiveUsers = [];
+
+    this.messages = [];
 
     globalThis.addEventListener(EventNames.hashchange, (): void => {
       const route: string = globalThis.location.hash.replace('#', '');

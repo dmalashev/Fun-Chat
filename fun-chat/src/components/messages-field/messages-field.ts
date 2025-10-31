@@ -1,8 +1,25 @@
-import { HTMLTags } from '../../types/enums';
+import { App } from '../../app/app';
+import { EventNames, HTMLTags } from '../../types/enums';
+import { IMessage } from '../../types/interfaces';
 import { ElementCreator } from '../../utils/element-creator';
 
 export class MessagesField extends ElementCreator {
-  constructor() {
+  private app: App;
+
+  constructor(app: App) {
     super(HTMLTags.div, undefined, 'The Field for messages');
+    this.app = app;
+
+    globalThis.addEventListener(EventNames.receiveMessage, (): void => {
+      const lastMessage: IMessage | undefined = this.app.messages.at(-1);
+      if (lastMessage) {
+        this.addMessage(lastMessage);
+      }
+    });
+  }
+
+  private addMessage(message: IMessage): void {
+    const messageBox: HTMLElement = new ElementCreator(HTMLTags.div, undefined, message.text).node;
+    this.node.append(messageBox);
   }
 }

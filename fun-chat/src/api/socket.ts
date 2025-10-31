@@ -10,8 +10,10 @@ export class Socket {
   private idCounter: number;
   public isOpen: boolean;
   private app: App;
+  private selectedUser: IUser | undefined;
   private changeUserParametersEvent: Event;
   private updateUserListEvent: Event;
+  private receiveMessageEvent: Event;
 
   constructor(app: App) {
     this.socket = new WebSocket(SERVER_URL);
@@ -21,6 +23,7 @@ export class Socket {
     this.app = app;
     this.changeUserParametersEvent = new Event(EventNames.changeUserParameters);
     this.updateUserListEvent = new Event(EventNames.updateUserList);
+    this.receiveMessageEvent = new Event(EventNames.receiveMessage);
 
     this.messageModal.addLoadingModalToPage();
 
@@ -77,6 +80,17 @@ export class Socket {
 
           break;
         }
+        case RequestTypes.MSG_SEND: {
+          if (
+            this.selectedUser?.login === messageObject.payload.message.to ||
+            this.selectedUser?.login === messageObject.payload.message.from
+          ) {
+            this.app.messages.push(messageObject.payload.message);
+            globalThis.dispatchEvent(this.receiveMessageEvent);
+          }
+
+          break;
+        }
         case RequestTypes.ERROR: {
           this.messageModal.addErrorModalToPage(messageObject.payload.error);
 
@@ -85,6 +99,12 @@ export class Socket {
       }
 
       this.app.temporalUserParameters = this.app.getClearUserParameters();
+    });
+
+    globalThis.addEventListener(EventNames.selectUser, (event: Event): void => {
+      if (event instanceof CustomEvent && event.detail) {
+        this.selectedUser = event.detail;
+      }
     });
   }
 

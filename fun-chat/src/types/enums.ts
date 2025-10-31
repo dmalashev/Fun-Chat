@@ -22,6 +22,7 @@ export enum EventNames {
   input = 'input',
   message = 'message',
   open = 'open',
+  receiveMessage = 'receiveMessage',
   selectUser = 'selectUser',
   submit = 'submit',
   updateUserList = 'updateUserList',
