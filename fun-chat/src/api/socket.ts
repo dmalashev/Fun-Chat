@@ -14,6 +14,7 @@ export class Socket {
   private changeUserParametersEvent: Event;
   private updateUserListEvent: Event;
   private receiveMessageEvent: Event;
+  private receiveMessageHistoryEvent: Event;
 
   constructor(app: App) {
     this.socket = new WebSocket(SERVER_URL);
@@ -24,6 +25,7 @@ export class Socket {
     this.changeUserParametersEvent = new Event(EventNames.changeUserParameters);
     this.updateUserListEvent = new Event(EventNames.updateUserList);
     this.receiveMessageEvent = new Event(EventNames.receiveMessage);
+    this.receiveMessageHistoryEvent = new Event(EventNames.receiveMessageHistory);
 
     this.messageModal.addLoadingModalToPage();
 
@@ -88,6 +90,12 @@ export class Socket {
             this.app.messages.push(messageObject.payload.message);
             globalThis.dispatchEvent(this.receiveMessageEvent);
           }
+
+          break;
+        }
+        case RequestTypes.MSG_FROM_USER: {
+          this.app.messages = messageObject.payload.messages;
+          globalThis.dispatchEvent(this.receiveMessageHistoryEvent);
 
           break;
         }
@@ -194,6 +202,23 @@ export class Socket {
         message: {
           to: recipient,
           text: text,
+        },
+      },
+    };
+
+    const stringifiedBody: string = JSON.stringify(requestBody);
+
+    this.socket.send(stringifiedBody);
+    console.log('sent:', stringifiedBody);
+  }
+
+  public getMessageHistory(login: string): void {
+    const requestBody = {
+      id: this.getId(),
+      type: RequestTypes.MSG_FROM_USER,
+      payload: {
+        user: {
+          login: login,
         },
       },
     };

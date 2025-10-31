@@ -1,3 +1,4 @@
+import { Socket } from '../../api/socket';
 import { App } from '../../app/app';
 import { EventNames, HTMLTags } from '../../types/enums';
 import { IUser } from '../../types/interfaces';
@@ -5,12 +6,14 @@ import { ElementCreator } from '../../utils/element-creator';
 
 export class UserName extends ElementCreator {
   private app: App;
+  private socket: Socket;
   private selectedUser: IUser | undefined;
   private userStatus: HTMLElement;
 
-  constructor(app: App) {
+  constructor(app: App, socket: Socket) {
     super(HTMLTags.div);
     this.app = app;
+    this.socket = socket;
     this.userStatus = new ElementCreator(HTMLTags.span).node;
 
     globalThis.addEventListener(EventNames.selectUser, (event: Event): void => {
@@ -19,6 +22,9 @@ export class UserName extends ElementCreator {
       }
 
       this.updateUserName();
+      if (this.selectedUser) {
+        this.socket.getMessageHistory(this.selectedUser.login);
+      }
     });
 
     globalThis.addEventListener(EventNames.updateUserList, (): void => {

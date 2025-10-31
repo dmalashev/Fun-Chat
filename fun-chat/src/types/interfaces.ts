@@ -48,6 +48,7 @@ export interface IMessageObject {
     user: IUserParameters;
     users: IUser[];
     message: IMessage;
+    messages: IMessage[];
   };
 }
 

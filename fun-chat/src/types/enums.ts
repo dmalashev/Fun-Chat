@@ -23,6 +23,7 @@ export enum EventNames {
   message = 'message',
   open = 'open',
   receiveMessage = 'receiveMessage',
+  receiveMessageHistory = 'receiveMessageHistory',
   selectUser = 'selectUser',
   submit = 'submit',
   updateUserList = 'updateUserList',
@@ -36,6 +37,7 @@ export enum RequestTypes {
   USER_ACTIVE = 'USER_ACTIVE',
   USER_INACTIVE = 'USER_INACTIVE',
   MSG_SEND = 'MSG_SEND',
+  MSG_FROM_USER = 'MSG_FROM_USER',
   ERROR = 'ERROR',
 }
 
