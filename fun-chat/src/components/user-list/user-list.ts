@@ -1,6 +1,6 @@
 import './user-list.css';
 import { App } from '../../app/app';
-import { HTMLTags } from '../../types/enums';
+import { EventNames, HTMLTags } from '../../types/enums';
 import { IUser } from '../../types/interfaces';
 import { ElementCreator } from '../../utils/element-creator';
 
@@ -14,6 +14,10 @@ export class UserList extends ElementCreator {
   constructor(app: App) {
     super(HTMLTags.div);
     this.app = app;
+
+    globalThis.addEventListener(EventNames.updateUserList, (): void => {
+      this.updateUserList();
+    });
   }
 
   private addUserToList(user: IUser, isActive: boolean): void {

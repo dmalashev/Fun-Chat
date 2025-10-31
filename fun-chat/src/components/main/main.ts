@@ -34,13 +34,5 @@ export class Main extends ElementCreator {
         this.socket.getUnauthorizedUsers();
       }
     });
-
-    globalThis.addEventListener(EventNames.updateActiveUsers, (): void => {
-      this.userList.updateUserList();
-    });
-
-    globalThis.addEventListener(EventNames.updateInactiveUsers, (): void => {
-      this.userList.updateUserList();
-    });
   }
 }

@@ -1,5 +1,5 @@
 import { MessageModal } from '../components/message-modal/message-modal';
-import { IUserAuthenticationObject, IMessageObject, IUserList } from '../types/interfaces';
+import { IUserAuthenticationObject, IMessageObject, IUserList, IUser } from '../types/interfaces';
 import { App } from '../app/app';
 import { EventNames, RequestTypes } from '../types/enums';
 import { SERVER_URL } from '../constants/api';
@@ -11,8 +11,7 @@ export class Socket {
   public isOpen: boolean;
   private app: App;
   private changeUserParametersEvent: Event;
-  private updateActiveUsersEvent: Event;
-  private updateInactiveUsersEvent: Event;
+  private updateUserListEvent: Event;
 
   constructor(app: App) {
     this.socket = new WebSocket(SERVER_URL);
@@ -21,8 +20,7 @@ export class Socket {
     this.isOpen = false;
     this.app = app;
     this.changeUserParametersEvent = new Event(EventNames.changeUserParameters);
-    this.updateActiveUsersEvent = new Event(EventNames.updateActiveUsers);
-    this.updateInactiveUsersEvent = new Event(EventNames.updateInactiveUsers);
+    this.updateUserListEvent = new Event(EventNames.updateUserList);
 
     this.messageModal.addLoadingModalToPage();
 
@@ -49,15 +47,33 @@ export class Socket {
 
           break;
         }
+        case RequestTypes.USER_EXTERNAL_LOGIN: {
+          this.app.activeUsers.push(messageObject.payload.user);
+          this.app.inactiveUsers = this.app.inactiveUsers.filter(
+            (user: IUser): boolean => user.login !== messageObject.payload.user.login,
+          );
+          globalThis.dispatchEvent(this.updateUserListEvent);
+
+          break;
+        }
+        case RequestTypes.USER_EXTERNAL_LOGOUT: {
+          this.app.inactiveUsers.push(messageObject.payload.user);
+          this.app.activeUsers = this.app.activeUsers.filter(
+            (user: IUser): boolean => user.login !== messageObject.payload.user.login,
+          );
+          globalThis.dispatchEvent(this.updateUserListEvent);
+
+          break;
+        }
         case RequestTypes.USER_ACTIVE: {
           this.app.activeUsers = messageObject.payload.users;
-          globalThis.dispatchEvent(this.updateActiveUsersEvent);
+          globalThis.dispatchEvent(this.updateUserListEvent);
 
           break;
         }
         case RequestTypes.USER_INACTIVE: {
           this.app.inactiveUsers = messageObject.payload.users;
-          globalThis.dispatchEvent(this.updateInactiveUsersEvent);
+          globalThis.dispatchEvent(this.updateUserListEvent);
 
           break;
         }
