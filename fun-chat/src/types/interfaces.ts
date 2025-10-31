@@ -27,6 +27,11 @@ export interface IUser {
   login: string;
 }
 
+export interface IMessage {
+  to: string;
+  text: string;
+}
+
 export interface IMessageObject {
   id: string;
   type: RequestTypes;
@@ -34,6 +39,7 @@ export interface IMessageObject {
     error: string;
     user: IUserParameters;
     users: IUser[];
+    message: IMessage;
   };
 }
 

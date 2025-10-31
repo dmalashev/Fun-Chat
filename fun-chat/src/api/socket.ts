@@ -165,4 +165,22 @@ export class Socket {
     this.socket.send(stringifiedBody);
     console.log('sent:', stringifiedBody);
   }
+
+  public sendMessage(recipient: string, text: string): void {
+    const requestBody = {
+      id: this.getId(),
+      type: RequestTypes.MSG_SEND,
+      payload: {
+        message: {
+          to: recipient,
+          text: text,
+        },
+      },
+    };
+
+    const stringifiedBody: string = JSON.stringify(requestBody);
+
+    this.socket.send(stringifiedBody);
+    console.log('sent:', stringifiedBody);
+  }
 }
