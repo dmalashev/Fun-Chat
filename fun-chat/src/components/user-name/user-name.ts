@@ -14,8 +14,10 @@ export class UserName extends ElementCreator {
     this.userStatus = new ElementCreator(HTMLTags.span).node;
 
     globalThis.addEventListener(EventNames.selectUser, (event: Event): void => {
-      const customEvent = event as CustomEvent<IUser>;
-      this.selectedUser = customEvent.detail;
+      if (event instanceof CustomEvent && event.detail) {
+        this.selectedUser = event.detail;
+      }
+
       this.updateUserName();
     });
 
