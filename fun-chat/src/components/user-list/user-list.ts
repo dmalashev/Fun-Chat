@@ -22,11 +22,18 @@ export class UserList extends ElementCreator {
 
   private addUserToList(user: IUser, isActive: boolean): void {
     const userCell: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.UserCell, user.login).node;
+
     if (isActive) {
       userCell.classList.add('active');
     } else {
       userCell.classList.add('inactive');
     }
+
+    userCell.addEventListener(EventNames.click, (): void => {
+      const selectUserEvent: CustomEvent = new CustomEvent(EventNames.selectUser, { detail: user });
+      globalThis.dispatchEvent(selectUserEvent);
+    });
+
     this.node.append(userCell);
   }
 

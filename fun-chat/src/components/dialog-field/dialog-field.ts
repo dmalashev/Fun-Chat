@@ -1,23 +1,23 @@
 import './dialog-field.css';
 import { HTMLTags } from '../../types/enums';
 import { ElementCreator } from '../../utils/element-creator';
+import { App } from '../../app/app';
+import { UserName } from '../user-name/user-name';
 
 enum CssClasses {
   DialogField = 'dialog-field',
 }
 
 export class DialogField extends ElementCreator {
-  constructor() {
-    super(HTMLTags.div, CssClasses.DialogField);
+  private userName: UserName;
 
-    this.addUserName();
+  constructor(app: App) {
+    super(HTMLTags.div, CssClasses.DialogField);
+    this.userName = new UserName(app);
+
+    this.node.append(this.userName.node);
     this.addMessagesField();
     this.addInterface();
-  }
-
-  private addUserName(): void {
-    const userName: HTMLElement = new ElementCreator(HTMLTags.div, undefined, 'User Name').node;
-    this.node.append(userName);
   }
 
   private addMessagesField(): void {

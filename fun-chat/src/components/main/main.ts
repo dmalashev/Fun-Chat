@@ -25,7 +25,7 @@ export class Main extends ElementCreator {
     this.userList = new UserList(app);
     this.node.append(this.userList.node);
 
-    this.dialogField = new DialogField();
+    this.dialogField = new DialogField(app);
     this.node.append(this.dialogField.node);
 
     globalThis.addEventListener(EventNames.changeUserParameters, (): void => {

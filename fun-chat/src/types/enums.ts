@@ -12,6 +12,7 @@ export enum HTMLTags {
   label = 'label',
   legend = 'legend',
   main = 'main',
+  span = 'span',
 }
 
 export enum EventNames {
@@ -21,6 +22,7 @@ export enum EventNames {
   input = 'input',
   message = 'message',
   open = 'open',
+  selectUser = 'selectUser',
   submit = 'submit',
   updateUserList = 'updateUserList',
 }
