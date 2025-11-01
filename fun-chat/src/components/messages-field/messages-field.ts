@@ -77,5 +77,6 @@ export class MessagesField extends ElementCreator {
     messageContainer.append(messageFooter);
 
     this.node.append(messageContainer);
+    messageContainer.scrollIntoView(false);
   }
 }
