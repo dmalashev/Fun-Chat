@@ -19,3 +19,8 @@
 .message-header {
   font-size: 12px;
 }
+
+.message-footer {
+  font-size: 12px;
+  color: lightgray;
+}

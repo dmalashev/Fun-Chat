@@ -10,6 +10,7 @@ enum CssClasses {
   MessageContainer = 'message-container',
   MessageHeader = 'message-header',
   MessageTime = 'message-time',
+  MessageFooter = 'message-footer',
 }
 
 export class MessagesField extends ElementCreator {
@@ -58,6 +59,22 @@ export class MessagesField extends ElementCreator {
 
     messageHeader.append(senderName, messageTime);
     messageContainer.prepend(messageHeader);
+
+    const messageFooter: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.MessageFooter).node;
+
+    if (message.status.isDelivered) {
+      messageFooter.textContent = 'delivered';
+    } else if (message.status.isReaded) {
+      messageFooter.textContent = 'read';
+    } else {
+      messageFooter.textContent = 'not delivered';
+    }
+
+    if (message.status.isEdited) {
+      messageFooter.append(', edited');
+    }
+
+    messageContainer.append(messageFooter);
 
     this.node.append(messageContainer);
   }
