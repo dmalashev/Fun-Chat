@@ -1,5 +1,6 @@
 export enum HTMLTags {
   a = 'a',
+  b = 'b',
   button = 'button',
   div = 'div',
   fieldset = 'fieldset',

@@ -2,3 +2,20 @@
   overflow-y: scroll;
   max-height: 500px;
 }
+
+.message-container {
+  text-wrap: inherit;
+  padding: 5px 10px;
+}
+
+.message-container:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.message-container.me {
+  text-align: end;
+}
+
+.message-header {
+  font-size: 12px;
+}

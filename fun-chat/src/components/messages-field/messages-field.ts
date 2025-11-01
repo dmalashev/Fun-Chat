@@ -3,16 +3,20 @@ import { App } from '../../app/app';
 import { EventNames, HTMLTags } from '../../types/enums';
 import { IMessage } from '../../types/interfaces';
 import { ElementCreator } from '../../utils/element-creator';
+import { getFormattedTime } from '../../utils/get-formatted-time';
 
 enum CssClasses {
-  messagesField = 'messages-field',
+  MessagesField = 'messages-field',
+  MessageContainer = 'message-container',
+  MessageHeader = 'message-header',
+  MessageTime = 'message-time',
 }
 
 export class MessagesField extends ElementCreator {
   private app: App;
 
   constructor(app: App) {
-    super(HTMLTags.div, CssClasses.messagesField, 'The Field for messages');
+    super(HTMLTags.div, CssClasses.MessagesField, 'The Field for messages');
     this.app = app;
 
     globalThis.addEventListener(EventNames.receiveMessage, (): void => {
@@ -34,7 +38,27 @@ export class MessagesField extends ElementCreator {
   }
 
   private addMessage(message: IMessage): void {
-    const messageBox: HTMLElement = new ElementCreator(HTMLTags.div, undefined, message.text).node;
-    this.node.append(messageBox);
+    const messageContainer: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.MessageContainer, message.text)
+      .node;
+
+    const messageHeader: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.MessageHeader).node;
+
+    const senderName: HTMLElement = new ElementCreator(HTMLTags.b, undefined, message.from).node;
+
+    if (message.from === this.app.userParameters.login) {
+      senderName.append(' (Me)');
+      messageContainer.classList.add('me');
+    }
+
+    const messageTime: HTMLElement = new ElementCreator(
+      HTMLTags.span,
+      CssClasses.MessageTime,
+      ` at ${getFormattedTime(message.datetime)}`,
+    ).node;
+
+    messageHeader.append(senderName, messageTime);
+    messageContainer.prepend(messageHeader);
+
+    this.node.append(messageContainer);
   }
 }
