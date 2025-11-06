@@ -14,12 +14,14 @@ enum CssClasses {
 export class Message extends ElementCreator {
   private app: App;
   private message: IMessage;
+  public id: string;
   private footer: HTMLElement;
 
   constructor(message: IMessage, app: App) {
     super(HTMLTags.div, CssClasses.MessageContainer, message.text);
     this.app = app;
     this.message = message;
+    this.id = message.id;
     this.footer = this.addFooter();
 
     this.addHeader();
@@ -61,5 +63,20 @@ export class Message extends ElementCreator {
 
     this.node.append(messageFooter);
     return messageFooter;
+  }
+
+  private changeStatus(): void {
+    if (this.message.status.isDelivered) {
+      this.footer.textContent = 'delivered';
+    } else if (this.message.status.isReaded) {
+      this.footer.textContent = 'read';
+    } else {
+      this.footer.textContent = 'not delivered';
+    }
+  }
+
+  public changeDeliveryStatus(deliveryStatus: boolean): void {
+    this.message.status.isDelivered = deliveryStatus;
+    this.changeStatus();
   }
 }

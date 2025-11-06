@@ -1,5 +1,5 @@
 import { MessageModal } from '../components/message-modal/message-modal';
-import { IUserAuthenticationObject, IMessageObject, IUserList, IUser } from '../types/interfaces';
+import { IUserAuthenticationObject, IMessageObject, IUserList, IUser, IMessage } from '../types/interfaces';
 import { App } from '../app/app';
 import { EventNames, RequestTypes } from '../types/enums';
 import { SERVER_URL } from '../constants/api';
@@ -15,6 +15,7 @@ export class Socket {
   private updateUserListEvent: Event;
   private receiveMessageEvent: Event;
   private receiveMessageHistoryEvent: Event;
+  private updateMessageDeliveryStatusEvent: CustomEvent | undefined;
 
   constructor(app: App) {
     this.socket = new WebSocket(SERVER_URL);
@@ -96,6 +97,26 @@ export class Socket {
         case RequestTypes.MSG_FROM_USER: {
           this.app.messages = messageObject.payload.messages;
           globalThis.dispatchEvent(this.receiveMessageHistoryEvent);
+
+          break;
+        }
+        case RequestTypes.MSG_DELIVER: {
+          const targetMessage: IMessage | undefined = this.app.messages.find(
+            (message: IMessage): boolean => message.id === messageObject.payload.message.id,
+          );
+
+          if (targetMessage) {
+            targetMessage.status.isDelivered = messageObject.payload.message.status.isDelivered;
+          }
+
+          this.updateMessageDeliveryStatusEvent = new CustomEvent(EventNames.updateMessageDeliveryStatus, {
+            detail: {
+              id: messageObject.payload.message.id,
+              isDelivered: messageObject.payload.message.status.isDelivered,
+            },
+          });
+
+          globalThis.dispatchEvent(this.updateMessageDeliveryStatusEvent);
 
           break;
         }

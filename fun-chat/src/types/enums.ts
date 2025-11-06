@@ -27,6 +27,7 @@ export enum EventNames {
   receiveMessageHistory = 'receiveMessageHistory',
   selectUser = 'selectUser',
   submit = 'submit',
+  updateMessageDeliveryStatus = 'updateMessageDeliveryStatus',
   updateUserList = 'updateUserList',
 }
 
@@ -39,6 +40,7 @@ export enum RequestTypes {
   USER_INACTIVE = 'USER_INACTIVE',
   MSG_SEND = 'MSG_SEND',
   MSG_FROM_USER = 'MSG_FROM_USER',
+  MSG_DELIVER = 'MSG_DELIVER',
   ERROR = 'ERROR',
 }
 

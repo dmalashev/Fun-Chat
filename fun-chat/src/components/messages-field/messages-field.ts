@@ -39,25 +39,17 @@ export class MessagesField extends ElementCreator {
       }
     });
 
-    // globalThis.addEventListener(EventNames.updateMessageDeliveryStatus, (event: Event): void => {
-    //   if (event instanceof CustomEvent && event.detail) {
-    //     const message: { id: string; element: HTMLElement } | undefined = this.messagesArray.find(
-    //       (messageObject: { id: string; element: HTMLElement }): boolean => messageObject.id === event.detail,
-    //     );
+    globalThis.addEventListener(EventNames.updateMessageDeliveryStatus, (event: Event): void => {
+      if (event instanceof CustomEvent && event.detail) {
+        const message: Message | undefined = this.messagesArray.find(
+          (messageObject: Message): boolean => messageObject.id === event.detail.id,
+        );
 
-    //     if (message) {
-    //       message.element.f
-    //     }
-
-    //     if (message.status.isDelivered) {
-    //       messageFooter.textContent = 'delivered';
-    //     } else if (message.status.isReaded) {
-    //       messageFooter.textContent = 'read';
-    //     } else {
-    //       messageFooter.textContent = 'not delivered';
-    //     }
-    //   }
-    // });
+        if (message) {
+          message.changeDeliveryStatus(event.detail.isDelivered);
+        }
+      }
+    });
   }
 
   private addMessage(message: IMessage): void {
