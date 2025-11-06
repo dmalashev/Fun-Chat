@@ -1,11 +1,12 @@
 .messages-field {
   overflow-y: scroll;
-  max-height: 500px;
+  height: 80%;
 }
 
 .message-container {
   text-wrap: inherit;
   padding: 5px 10px;
+  font-size: 18px;
 }
 
 .message-container:hover {
@@ -17,10 +18,12 @@
 }
 
 .message-header {
-  font-size: 12px;
+  font-size: 14px;
+  padding-bottom: 5px;
 }
 
 .message-footer {
-  font-size: 12px;
+  font-size: 14px;
   color: lightgray;
+  padding-top: 5px;
 }

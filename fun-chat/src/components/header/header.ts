@@ -7,7 +7,7 @@ import { Socket } from '../../api/socket';
 enum CssClasses {
   Header = 'header',
   Logo = 'logo',
-  UserName = 'user-name',
+  UserName = 'header-user-name',
   LogOutButton = 'logout-button',
 }
 

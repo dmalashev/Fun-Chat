@@ -1,8 +1,14 @@
+import './user-name.css';
 import { Socket } from '../../api/socket';
 import { App } from '../../app/app';
 import { EventNames, HTMLTags } from '../../types/enums';
 import { IUser } from '../../types/interfaces';
 import { ElementCreator } from '../../utils/element-creator';
+
+enum CssClasses {
+  UserName = 'user-name',
+  UserStatus = 'user-status',
+}
 
 export class UserName extends ElementCreator {
   private app: App;
@@ -11,10 +17,10 @@ export class UserName extends ElementCreator {
   private userStatus: HTMLElement;
 
   constructor(app: App, socket: Socket) {
-    super(HTMLTags.div);
+    super(HTMLTags.div, CssClasses.UserName);
     this.app = app;
     this.socket = socket;
-    this.userStatus = new ElementCreator(HTMLTags.span).node;
+    this.userStatus = new ElementCreator(HTMLTags.span, CssClasses.UserStatus).node;
 
     globalThis.addEventListener(EventNames.selectUser, (event: Event): void => {
       if (event instanceof CustomEvent && event.detail) {

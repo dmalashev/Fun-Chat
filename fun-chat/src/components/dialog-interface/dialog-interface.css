@@ -1,0 +1,16 @@
+.dialog-interface {
+  height: 10%;
+  padding: 5px;
+  border-top: 1px solid black;
+}
+
+.send-form {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  gap: 5px;
+}
+
+.text-field {
+  flex-grow: 1;
+}

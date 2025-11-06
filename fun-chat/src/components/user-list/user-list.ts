@@ -5,6 +5,7 @@ import { IUser } from '../../types/interfaces';
 import { ElementCreator } from '../../utils/element-creator';
 
 enum CssClasses {
+  UserList = 'user-list',
   UserCell = 'user-cell',
 }
 
@@ -12,7 +13,7 @@ export class UserList extends ElementCreator {
   private app: App;
 
   constructor(app: App) {
-    super(HTMLTags.div);
+    super(HTMLTags.div, CssClasses.UserList);
     this.app = app;
 
     globalThis.addEventListener(EventNames.updateUserList, (): void => {

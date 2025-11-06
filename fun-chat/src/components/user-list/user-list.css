@@ -1,5 +1,9 @@
-.user-cell {
+.user-list {
   border: 1px solid black;
+  width: 35%;
+}
+
+.user-cell {
   position: relative;
   padding: 0 10px 0 30px;
   cursor: pointer;

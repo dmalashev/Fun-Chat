@@ -1,0 +1,13 @@
+.user-name {
+  font-weight: bold;
+  font-size: 18px;
+  padding: 5px 10px;
+  border-bottom: 1px solid black;
+  height: 10%;
+  display: flex;
+  align-items: center;
+}
+
+.user-status {
+  font-weight: normal;
+}

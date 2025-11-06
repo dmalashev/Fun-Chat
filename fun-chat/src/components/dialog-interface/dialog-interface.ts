@@ -1,21 +1,28 @@
+import './dialog-interface.css';
 import { Socket } from '../../api/socket';
 import { EventNames, HTMLTags } from '../../types/enums';
 import { IUser } from '../../types/interfaces';
 import { ElementCreator } from '../../utils/element-creator';
+
+enum CssClasses {
+  DialogInterface = 'dialog-interface',
+  SendForm = 'send-form',
+  TextField = 'text-field',
+}
 
 export class DialogInterface extends ElementCreator {
   private socket: Socket;
   private selectedUser: IUser | undefined;
 
   constructor(socket: Socket) {
-    super(HTMLTags.div);
+    super(HTMLTags.div, CssClasses.DialogInterface);
     this.socket = socket;
 
     this.addSendForm();
   }
 
   private addTextField(): HTMLElement {
-    const textField: HTMLElement = new ElementCreator(HTMLTags.input, undefined, undefined, {
+    const textField: HTMLElement = new ElementCreator(HTMLTags.input, CssClasses.TextField, undefined, {
       type: 'text',
       placeholder: 'Type a message',
       disabled: '',
@@ -33,7 +40,7 @@ export class DialogInterface extends ElementCreator {
   }
 
   private addSendForm(): void {
-    const form: HTMLElement = new ElementCreator(HTMLTags.form, undefined, undefined).node;
+    const form: HTMLElement = new ElementCreator(HTMLTags.form, CssClasses.SendForm, undefined).node;
     const textField: HTMLElement = this.addTextField();
     const sendButton: HTMLElement = this.addSendButton();
 
