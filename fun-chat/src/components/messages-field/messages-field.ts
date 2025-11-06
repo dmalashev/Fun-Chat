@@ -3,7 +3,7 @@ import { App } from '../../app/app';
 import { EventNames, HTMLTags } from '../../types/enums';
 import { IMessage } from '../../types/interfaces';
 import { ElementCreator } from '../../utils/element-creator';
-import { getFormattedTime } from '../../utils/get-formatted-time';
+import { Message } from '../message/message';
 
 enum CssClasses {
   MessagesField = 'messages-field',
@@ -15,10 +15,12 @@ enum CssClasses {
 
 export class MessagesField extends ElementCreator {
   private app: App;
+  private messagesArray: Message[];
 
   constructor(app: App) {
     super(HTMLTags.div, CssClasses.MessagesField, 'The Field for messages');
     this.app = app;
+    this.messagesArray = [];
 
     globalThis.addEventListener(EventNames.receiveMessage, (): void => {
       const lastMessage: IMessage | undefined = this.app.messages.at(-1);
@@ -36,47 +38,32 @@ export class MessagesField extends ElementCreator {
         this.addMessage(message);
       }
     });
+
+    // globalThis.addEventListener(EventNames.updateMessageDeliveryStatus, (event: Event): void => {
+    //   if (event instanceof CustomEvent && event.detail) {
+    //     const message: { id: string; element: HTMLElement } | undefined = this.messagesArray.find(
+    //       (messageObject: { id: string; element: HTMLElement }): boolean => messageObject.id === event.detail,
+    //     );
+
+    //     if (message) {
+    //       message.element.f
+    //     }
+
+    //     if (message.status.isDelivered) {
+    //       messageFooter.textContent = 'delivered';
+    //     } else if (message.status.isReaded) {
+    //       messageFooter.textContent = 'read';
+    //     } else {
+    //       messageFooter.textContent = 'not delivered';
+    //     }
+    //   }
+    // });
   }
 
   private addMessage(message: IMessage): void {
-    const messageContainer: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.MessageContainer, message.text)
-      .node;
-
-    const messageHeader: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.MessageHeader).node;
-
-    const senderName: HTMLElement = new ElementCreator(HTMLTags.b, undefined, message.from).node;
-
-    if (message.from === this.app.userParameters.login) {
-      senderName.append(' (Me)');
-      messageContainer.classList.add('me');
-    }
-
-    const messageTime: HTMLElement = new ElementCreator(
-      HTMLTags.span,
-      CssClasses.MessageTime,
-      ` at ${getFormattedTime(message.datetime)}`,
-    ).node;
-
-    messageHeader.append(senderName, messageTime);
-    messageContainer.prepend(messageHeader);
-
-    const messageFooter: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.MessageFooter).node;
-
-    if (message.status.isDelivered) {
-      messageFooter.textContent = 'delivered';
-    } else if (message.status.isReaded) {
-      messageFooter.textContent = 'read';
-    } else {
-      messageFooter.textContent = 'not delivered';
-    }
-
-    if (message.status.isEdited) {
-      messageFooter.append(', edited');
-    }
-
-    messageContainer.append(messageFooter);
-
-    this.node.append(messageContainer);
-    messageContainer.scrollIntoView(false);
+    const messageObject: Message = new Message(message, this.app);
+    this.node.append(messageObject.node);
+    messageObject.node.scrollIntoView(false);
+    this.messagesArray.push(messageObject);
   }
 }
