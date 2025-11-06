@@ -32,6 +32,10 @@ export class Main extends ElementCreator {
       if (this.app.userParameters.isLogined) {
         this.socket.getAuthenticatedUsers();
         this.socket.getUnauthorizedUsers();
+
+        this.dialogField.node.remove();
+        this.dialogField = new DialogField(app, socket);
+        this.node.append(this.dialogField.node);
       }
     });
   }
