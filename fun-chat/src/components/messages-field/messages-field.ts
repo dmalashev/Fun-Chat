@@ -18,12 +18,14 @@ export class MessagesField extends ElementCreator {
   private app: App;
   private messagesArray: Message[];
   private areMessagesDivided: boolean;
+  private dividingLine: ElementCreator;
 
   constructor(app: App) {
     super(HTMLTags.div, CssClasses.MessagesField, 'The Field for messages');
     this.app = app;
     this.messagesArray = [];
     this.areMessagesDivided = false;
+    this.dividingLine = new ElementCreator(HTMLTags.hr, CssClasses.DividingLine, 'new messages');
 
     globalThis.addEventListener(EventNames.receiveMessage, (): void => {
       const lastMessage: IMessage | undefined = this.app.messages.at(-1);
@@ -41,9 +43,7 @@ export class MessagesField extends ElementCreator {
 
       for (const message of this.app.messages) {
         if (!message.status.isReaded && !this.areMessagesDivided) {
-          const dividingLine: HTMLElement = new ElementCreator(HTMLTags.hr, CssClasses.DividingLine, 'new messages')
-            .node;
-          this.node.append(dividingLine);
+          this.node.append(this.dividingLine.node);
         }
 
         this.addMessage(message);
@@ -67,6 +67,16 @@ export class MessagesField extends ElementCreator {
         this.node.firstChild.remove();
       }
     });
+
+    this.node.addEventListener(EventNames.scroll, (): void => {
+      const readEvent: Event = new Event(EventNames.readMessages);
+      globalThis.dispatchEvent(readEvent);
+    });
+
+    this.node.addEventListener(EventNames.click, (): void => {
+      const readEvent: Event = new Event(EventNames.readMessages);
+      globalThis.dispatchEvent(readEvent);
+    });
   }
 
   private addMessage(message: IMessage): void {
@@ -82,5 +92,9 @@ export class MessagesField extends ElementCreator {
     }
 
     this.messagesArray.push(messageObject);
+  }
+
+  public removeDividingLine(): void {
+    this.dividingLine.node.remove();
   }
 }

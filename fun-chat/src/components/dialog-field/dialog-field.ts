@@ -1,5 +1,5 @@
 import './dialog-field.css';
-import { HTMLTags } from '../../types/enums';
+import { EventNames, HTMLTags } from '../../types/enums';
 import { ElementCreator } from '../../utils/element-creator';
 import { App } from '../../app/app';
 import { UserName } from '../user-name/user-name';
@@ -25,5 +25,9 @@ export class DialogField extends ElementCreator {
     this.node.append(this.userName.node);
     this.node.append(this.messageField.node);
     this.node.append(this.dialogInterface.node);
+
+    globalThis.addEventListener(EventNames.readMessages, (): void => {
+      this.messageField.removeDividingLine();
+    });
   }
 }

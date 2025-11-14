@@ -36,6 +36,12 @@ export class DialogInterface extends ElementCreator {
       autofocus: '',
       disabled: '',
     }).node;
+
+    sendButton.addEventListener(EventNames.click, (): void => {
+      const readEvent: Event = new Event(EventNames.readMessages);
+      globalThis.dispatchEvent(readEvent);
+    });
+
     return sendButton;
   }
 
