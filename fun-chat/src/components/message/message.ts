@@ -49,12 +49,10 @@ export class Message extends ElementCreator {
   private addFooter(): HTMLElement {
     const messageFooter: HTMLElement = new ElementCreator(HTMLTags.div, CssClasses.MessageFooter).node;
 
-    if (this.message.status.isDelivered) {
-      messageFooter.textContent = 'delivered';
-    } else if (this.message.status.isReaded) {
+    messageFooter.textContent = this.message.status.isDelivered ? 'delivered' : 'not delivered';
+
+    if (this.message.status.isReaded) {
       messageFooter.textContent = 'read';
-    } else {
-      messageFooter.textContent = 'not delivered';
     }
 
     if (this.message.status.isEdited) {
