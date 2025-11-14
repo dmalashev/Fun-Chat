@@ -8,6 +8,7 @@ export enum HTMLTags {
   form = 'form',
   h1 = 'h1',
   header = 'header',
+  hr = 'hr',
   img = 'img',
   input = 'input',
   label = 'label',

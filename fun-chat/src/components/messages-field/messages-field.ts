@@ -11,16 +11,19 @@ enum CssClasses {
   MessageHeader = 'message-header',
   MessageTime = 'message-time',
   MessageFooter = 'message-footer',
+  DividingLine = 'dividing-line',
 }
 
 export class MessagesField extends ElementCreator {
   private app: App;
   private messagesArray: Message[];
+  private areMessagesDivided: boolean;
 
   constructor(app: App) {
     super(HTMLTags.div, CssClasses.MessagesField, 'The Field for messages');
     this.app = app;
     this.messagesArray = [];
+    this.areMessagesDivided = false;
 
     globalThis.addEventListener(EventNames.receiveMessage, (): void => {
       const lastMessage: IMessage | undefined = this.app.messages.at(-1);
@@ -30,11 +33,19 @@ export class MessagesField extends ElementCreator {
     });
 
     globalThis.addEventListener(EventNames.receiveMessageHistory, (): void => {
+      this.areMessagesDivided = false;
+
       while (this.node.firstChild) {
         this.node.firstChild.remove();
       }
 
       for (const message of this.app.messages) {
+        if (!message.status.isReaded && !this.areMessagesDivided) {
+          const dividingLine: HTMLElement = new ElementCreator(HTMLTags.hr, CssClasses.DividingLine, 'new messages')
+            .node;
+          this.node.append(dividingLine);
+        }
+
         this.addMessage(message);
       }
     });
@@ -55,7 +66,15 @@ export class MessagesField extends ElementCreator {
   private addMessage(message: IMessage): void {
     const messageObject: Message = new Message(message, this.app);
     this.node.append(messageObject.node);
-    messageObject.node.scrollIntoView(false);
+
+    if (message.status.isReaded || !this.areMessagesDivided) {
+      messageObject.node.scrollIntoView(false);
+
+      if (!message.status.isReaded) {
+        this.areMessagesDivided = true;
+      }
+    }
+
     this.messagesArray.push(messageObject);
   }
 }
