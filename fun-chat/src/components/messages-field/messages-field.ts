@@ -19,6 +19,7 @@ export class MessagesField extends ElementCreator {
   private messagesArray: Message[];
   private areMessagesDivided: boolean;
   private dividingLine: ElementCreator;
+  private isUserScroll: boolean;
 
   constructor(app: App) {
     super(HTMLTags.div, CssClasses.MessagesField, 'The Field for messages');
@@ -26,6 +27,7 @@ export class MessagesField extends ElementCreator {
     this.messagesArray = [];
     this.areMessagesDivided = false;
     this.dividingLine = new ElementCreator(HTMLTags.hr, CssClasses.DividingLine, 'new messages');
+    this.isUserScroll = true;
 
     globalThis.addEventListener(EventNames.receiveMessage, (): void => {
       const lastMessage: IMessage | undefined = this.app.messages.at(-1);
@@ -81,8 +83,12 @@ export class MessagesField extends ElementCreator {
     });
 
     this.node.addEventListener(EventNames.scroll, (): void => {
-      const readEvent: Event = new Event(EventNames.readMessages);
-      globalThis.dispatchEvent(readEvent);
+      if (this.isUserScroll) {
+        const readEvent: Event = new Event(EventNames.readMessages);
+        globalThis.dispatchEvent(readEvent);
+      } else {
+        this.isUserScroll = true;
+      }
     });
 
     this.node.addEventListener(EventNames.click, (): void => {
@@ -96,6 +102,7 @@ export class MessagesField extends ElementCreator {
     this.node.append(messageObject.node);
 
     if (message.status.isReaded || !this.areMessagesDivided) {
+      this.isUserScroll = false;
       messageObject.node.scrollIntoView(false);
 
       if (!message.status.isReaded) {
