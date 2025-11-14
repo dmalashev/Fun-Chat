@@ -16,6 +16,7 @@ export class Socket {
   private receiveMessageEvent: Event;
   private receiveMessageHistoryEvent: Event;
   private updateMessageDeliveryStatusEvent: CustomEvent | undefined;
+  private updateMessageReadStatusEvent: CustomEvent | undefined;
 
   constructor(app: App) {
     this.socket = new WebSocket(SERVER_URL);
@@ -117,6 +118,26 @@ export class Socket {
           });
 
           globalThis.dispatchEvent(this.updateMessageDeliveryStatusEvent);
+
+          break;
+        }
+        case RequestTypes.MSG_READ: {
+          const targetMessage: IMessage | undefined = this.app.messages.find(
+            (message: IMessage): boolean => message.id === messageObject.payload.message.id,
+          );
+
+          if (targetMessage) {
+            targetMessage.status.isReaded = messageObject.payload.message.status.isReaded;
+          }
+
+          this.updateMessageReadStatusEvent = new CustomEvent(EventNames.updateMessageReadStatus, {
+            detail: {
+              id: messageObject.payload.message.id,
+              isReaded: messageObject.payload.message.status.isReaded,
+            },
+          });
+
+          globalThis.dispatchEvent(this.updateMessageReadStatusEvent);
 
           break;
         }
@@ -248,5 +269,28 @@ export class Socket {
 
     this.socket.send(stringifiedBody);
     console.log('sent:', stringifiedBody);
+  }
+
+  public changeReadStatus(): void {
+    const unreadMessages: IMessage[] = this.app.messages.filter(
+      (message: IMessage): boolean => message.status.isReaded === false && message.to === this.app.userParameters.login,
+    );
+
+    for (const message of unreadMessages) {
+      const requestBody = {
+        id: this.getId(),
+        type: RequestTypes.MSG_READ,
+        payload: {
+          message: {
+            id: message.id,
+          },
+        },
+      };
+
+      const stringifiedBody: string = JSON.stringify(requestBody);
+
+      this.socket.send(stringifiedBody);
+      console.log('sent:', stringifiedBody);
+    }
   }
 }

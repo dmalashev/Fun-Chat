@@ -31,6 +31,7 @@ export enum EventNames {
   selectUser = 'selectUser',
   submit = 'submit',
   updateMessageDeliveryStatus = 'updateMessageDeliveryStatus',
+  updateMessageReadStatus = 'updateMessageReadStatus',
   updateUserList = 'updateUserList',
 }
 
@@ -44,6 +45,7 @@ export enum RequestTypes {
   MSG_SEND = 'MSG_SEND',
   MSG_FROM_USER = 'MSG_FROM_USER',
   MSG_DELIVER = 'MSG_DELIVER',
+  MSG_READ = 'MSG_READ',
   ERROR = 'ERROR',
 }
 

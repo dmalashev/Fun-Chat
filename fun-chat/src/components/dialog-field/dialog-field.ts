@@ -12,12 +12,14 @@ enum CssClasses {
 }
 
 export class DialogField extends ElementCreator {
+  private socket: Socket;
   private userName: UserName;
   private messageField: MessagesField;
   private dialogInterface: DialogInterface;
 
   constructor(app: App, socket: Socket) {
     super(HTMLTags.div, CssClasses.DialogField);
+    this.socket = socket;
     this.userName = new UserName(app, socket);
     this.messageField = new MessagesField(app);
     this.dialogInterface = new DialogInterface(socket);
@@ -28,6 +30,7 @@ export class DialogField extends ElementCreator {
 
     globalThis.addEventListener(EventNames.readMessages, (): void => {
       this.messageField.removeDividingLine();
+      this.socket.changeReadStatus();
     });
   }
 }

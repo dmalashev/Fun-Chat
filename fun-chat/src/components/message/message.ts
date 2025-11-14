@@ -66,17 +66,20 @@ export class Message extends ElementCreator {
   }
 
   private changeStatus(): void {
-    if (this.message.status.isDelivered) {
-      this.footer.textContent = 'delivered';
-    } else if (this.message.status.isReaded) {
+    this.footer.textContent = this.message.status.isDelivered ? 'delivered' : 'not delivered';
+
+    if (this.message.status.isReaded) {
       this.footer.textContent = 'read';
-    } else {
-      this.footer.textContent = 'not delivered';
     }
   }
 
   public changeDeliveryStatus(deliveryStatus: boolean): void {
     this.message.status.isDelivered = deliveryStatus;
+    this.changeStatus();
+  }
+
+  public changeReadStatus(readStatus: boolean): void {
+    this.message.status.isReaded = readStatus;
     this.changeStatus();
   }
 }
