@@ -115,5 +115,6 @@ export class MessagesField extends ElementCreator {
 
   public removeDividingLine(): void {
     this.dividingLine.node.remove();
+    this.areMessagesDivided = false;
   }
 }
