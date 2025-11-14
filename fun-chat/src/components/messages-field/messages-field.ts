@@ -61,6 +61,12 @@ export class MessagesField extends ElementCreator {
         }
       }
     });
+
+    globalThis.addEventListener(EventNames.changeUserParameters, (): void => {
+      while (this.node.firstChild) {
+        this.node.firstChild.remove();
+      }
+    });
   }
 
   private addMessage(message: IMessage): void {

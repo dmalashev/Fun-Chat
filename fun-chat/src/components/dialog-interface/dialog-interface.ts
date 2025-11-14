@@ -72,5 +72,12 @@ export class DialogInterface extends ElementCreator {
         textField.disabled = false;
       }
     });
+
+    globalThis.addEventListener(EventNames.changeUserParameters, (): void => {
+      if (textField instanceof HTMLInputElement) {
+        textField.disabled = true;
+        textField.value = '';
+      }
+    });
   }
 }

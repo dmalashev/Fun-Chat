@@ -33,9 +33,13 @@ export class Main extends ElementCreator {
         this.socket.getAuthenticatedUsers();
         this.socket.getUnauthorizedUsers();
 
-        this.dialogField.node.remove();
-        this.dialogField = new DialogField(app, socket);
-        this.node.append(this.dialogField.node);
+        // if (this.dialogField) {
+        //   this.dialogField.node.remove();
+        // }
+
+        // delete this.dialogField;
+        // this.dialogField = new DialogField(app, socket);
+        // this.node.append(this.dialogField.node);
       }
     });
   }

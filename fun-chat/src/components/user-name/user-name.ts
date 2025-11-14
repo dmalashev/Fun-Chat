@@ -40,6 +40,12 @@ export class UserName extends ElementCreator {
 
       this.userStatus.textContent = ` (${isActive ? 'Online' : 'Offline'})`;
     });
+
+    globalThis.addEventListener(EventNames.changeUserParameters, (): void => {
+      if (this.app.userParameters.isLogined) {
+        this.node.textContent = '';
+      }
+    });
   }
 
   private updateUserName(): void {
