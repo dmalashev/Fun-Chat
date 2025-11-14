@@ -15,14 +15,16 @@ export class Message extends ElementCreator {
   private app: App;
   private message: IMessage;
   public id: string;
-  private footer: HTMLElement;
+  private footer: HTMLElement | undefined;
 
   constructor(message: IMessage, app: App) {
     super(HTMLTags.div, CssClasses.MessageContainer, message.text);
     this.app = app;
     this.message = message;
     this.id = message.id;
-    this.footer = this.addFooter();
+    if (this.app.userParameters.login === message.from) {
+      this.footer = this.addFooter();
+    }
 
     this.addHeader();
   }
@@ -64,10 +66,12 @@ export class Message extends ElementCreator {
   }
 
   private changeStatus(): void {
-    this.footer.textContent = this.message.status.isDelivered ? 'delivered' : 'not delivered';
+    if (this.footer) {
+      this.footer.textContent = this.message.status.isDelivered ? 'delivered' : 'not delivered';
 
-    if (this.message.status.isReaded) {
-      this.footer.textContent = 'read';
+      if (this.message.status.isReaded) {
+        this.footer.textContent = 'read';
+      }
     }
   }
 
