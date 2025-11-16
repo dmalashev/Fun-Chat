@@ -124,13 +124,27 @@ export class LoginPage extends ElementCreator {
     const loginInput: Element = loginInputContainer.children[0];
     const passwordInput: Element = passwordInputContainer.children[0];
 
-    form.addEventListener(EventNames.submit, (event: SubmitEvent): void => {
-      event.preventDefault();
-
-      if (loginInput instanceof HTMLInputElement && passwordInput instanceof HTMLInputElement) {
+    const submitForm = (): void => {
+      if (
+        loginInput instanceof HTMLInputElement &&
+        passwordInput instanceof HTMLInputElement &&
+        loginInput.hasAttribute(Attributes.Valid) &&
+        passwordInput.hasAttribute(Attributes.Valid)
+      ) {
         this.app.temporalUserParameters = { isLogined: true, login: loginInput.value, password: passwordInput.value };
 
         this.socket.authenticate(loginInput.value, passwordInput.value);
+      }
+    };
+
+    form.addEventListener(EventNames.submit, (event: SubmitEvent): void => {
+      event.preventDefault();
+      submitForm();
+    });
+
+    globalThis.addEventListener(EventNames.keypress, (event: KeyboardEvent): void => {
+      if (event.key === 'Enter' && !this.app.userParameters.isLogined) {
+        submitForm();
       }
     });
 

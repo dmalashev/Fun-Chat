@@ -24,6 +24,7 @@ export enum EventNames {
   editMode = 'editMode',
   hashchange = 'hashchange',
   input = 'input',
+  keypress = 'keypress',
   message = 'message',
   open = 'open',
   readMessages = 'readMessages',
