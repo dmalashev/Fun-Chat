@@ -8,6 +8,7 @@ import { Socket } from '../../api/socket';
 
 enum CssClasses {
   MessagesField = 'messages-field',
+  HintMessage = 'hint-message',
   MessageContainer = 'message-container',
   MessageHeader = 'message-header',
   MessageTime = 'message-time',
@@ -18,15 +19,17 @@ enum CssClasses {
 export class MessagesField extends ElementCreator {
   private app: App;
   private socket: Socket;
+  private hintMessage: HTMLElement;
   private messagesArray: Message[];
   private areMessagesDivided: boolean;
   private dividingLine: ElementCreator;
   private isUserScroll: boolean;
 
   constructor(app: App, socket: Socket) {
-    super(HTMLTags.div, CssClasses.MessagesField, 'The Field for messages');
+    super(HTMLTags.div, CssClasses.MessagesField);
     this.app = app;
     this.socket = socket;
+    this.hintMessage = new ElementCreator(HTMLTags.div, CssClasses.HintMessage).node;
     this.messagesArray = [];
     this.areMessagesDivided = false;
     this.dividingLine = new ElementCreator(HTMLTags.hr, CssClasses.DividingLine, 'new messages');
@@ -95,6 +98,9 @@ export class MessagesField extends ElementCreator {
       while (this.node.firstChild) {
         this.node.firstChild.remove();
       }
+
+      this.hintMessage.textContent = 'Select a user to start chatting';
+      this.node.append(this.hintMessage);
     });
 
     globalThis.addEventListener(EventNames.deleteMessage, (event: Event): void => {

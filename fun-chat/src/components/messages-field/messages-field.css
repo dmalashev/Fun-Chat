@@ -17,6 +17,15 @@
   text-align: end;
 }
 
+.hint-message {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
 .message-header {
   font-size: 14px;
   padding-bottom: 5px;
