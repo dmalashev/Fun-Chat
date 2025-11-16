@@ -2,6 +2,7 @@
   height: 10%;
   padding: 5px;
   border-top: 1px solid black;
+  position: relative;
 }
 
 .send-form {
@@ -13,4 +14,10 @@
 
 .text-field {
   flex-grow: 1;
+}
+
+.discard-button {
+  position: absolute;
+  top: -30px;
+  left: 10px;
 }

@@ -8,6 +8,7 @@ enum CssClasses {
   DialogInterface = 'dialog-interface',
   SendForm = 'send-form',
   TextField = 'text-field',
+  DiscardButton = 'discard-button',
 }
 
 export class DialogInterface extends ElementCreator {
@@ -67,6 +68,7 @@ export class DialogInterface extends ElementCreator {
             this.socket.editMessage(messageID, textField.value.trim());
           }
           this.isEditMode = false;
+          discardButton.remove();
         } else {
           this.socket.sendMessage(this.selectedUser.login, textField.value.trim());
         }
@@ -104,11 +106,26 @@ export class DialogInterface extends ElementCreator {
         messageID = event.detail.id;
         messageText = event.detail.text;
 
+        this.node.append(discardButton);
+
         if (textField instanceof HTMLInputElement && sendButton instanceof HTMLButtonElement) {
           textField.disabled = false;
           sendButton.disabled = false;
           textField.value = event.detail.text;
         }
+      }
+    });
+
+    const discardButton: HTMLElement = new ElementCreator(HTMLTags.button, CssClasses.DiscardButton, 'discard changes')
+      .node;
+
+    discardButton.addEventListener(EventNames.click, (): void => {
+      if (textField instanceof HTMLInputElement && sendButton instanceof HTMLButtonElement) {
+        textField.value = '';
+        textField.disabled = true;
+        sendButton.disabled = true;
+        this.isEditMode = false;
+        discardButton.remove();
       }
     });
   }
