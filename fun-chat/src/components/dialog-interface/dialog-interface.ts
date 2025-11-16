@@ -3,6 +3,7 @@ import { Socket } from '../../api/socket';
 import { EventNames, HTMLTags } from '../../types/enums';
 import { IUser } from '../../types/interfaces';
 import { ElementCreator } from '../../utils/element-creator';
+import { App } from '../../app/app';
 
 enum CssClasses {
   DialogInterface = 'dialog-interface',
@@ -12,12 +13,14 @@ enum CssClasses {
 }
 
 export class DialogInterface extends ElementCreator {
+  private app: App;
   private socket: Socket;
   private selectedUser: IUser | undefined;
   private isEditMode: boolean;
 
-  constructor(socket: Socket) {
+  constructor(app: App, socket: Socket) {
     super(HTMLTags.div, CssClasses.DialogInterface);
+    this.app = app;
     this.socket = socket;
     this.isEditMode = false;
 
@@ -59,10 +62,8 @@ export class DialogInterface extends ElementCreator {
 
     this.node.append(form);
 
-    form.addEventListener(EventNames.submit, (event: SubmitEvent): void => {
-      event.preventDefault();
-
-      if (textField instanceof HTMLInputElement && this.selectedUser) {
+    const submitForm = (): void => {
+      if (textField instanceof HTMLInputElement && textField.value !== '' && this.selectedUser) {
         if (this.isEditMode) {
           if (messageText !== textField.value.trim()) {
             this.socket.editMessage(messageID, textField.value.trim());
@@ -75,6 +76,11 @@ export class DialogInterface extends ElementCreator {
 
         textField.value = '';
       }
+    };
+
+    form.addEventListener(EventNames.submit, (event: SubmitEvent): void => {
+      event.preventDefault();
+      submitForm();
     });
 
     form.addEventListener(EventNames.input, (): void => {
@@ -113,6 +119,12 @@ export class DialogInterface extends ElementCreator {
           sendButton.disabled = false;
           textField.value = event.detail.text;
         }
+      }
+    });
+
+    globalThis.addEventListener(EventNames.keypress, (event: KeyboardEvent): void => {
+      if (event.key === 'Enter' && this.app.userParameters.isLogined) {
+        submitForm();
       }
     });
 

@@ -22,7 +22,7 @@ export class DialogField extends ElementCreator {
     this.socket = socket;
     this.userName = new UserName(app, socket);
     this.messageField = new MessagesField(app, socket);
-    this.dialogInterface = new DialogInterface(socket);
+    this.dialogInterface = new DialogInterface(app, socket);
 
     this.node.append(this.userName.node);
     this.node.append(this.messageField.node);
