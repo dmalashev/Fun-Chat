@@ -22,6 +22,7 @@ export class MessagesField extends ElementCreator {
   private hintMessage: HTMLElement;
   private messagesArray: Message[];
   private areMessagesDivided: boolean;
+  private areNoMessages: boolean;
   private dividingLine: ElementCreator;
   private isUserScroll: boolean;
 
@@ -32,18 +33,25 @@ export class MessagesField extends ElementCreator {
     this.hintMessage = new ElementCreator(HTMLTags.div, CssClasses.HintMessage).node;
     this.messagesArray = [];
     this.areMessagesDivided = false;
+    this.areNoMessages = true;
     this.dividingLine = new ElementCreator(HTMLTags.hr, CssClasses.DividingLine, 'new messages');
     this.isUserScroll = true;
 
     globalThis.addEventListener(EventNames.receiveMessage, (): void => {
       const lastMessage: IMessage | undefined = this.app.messages.at(-1);
       if (lastMessage) {
+        if (this.areNoMessages) {
+          this.hintMessage.remove();
+          this.areNoMessages = false;
+        }
+
         this.addMessage(lastMessage);
       }
     });
 
     globalThis.addEventListener(EventNames.receiveMessageHistory, (): void => {
       this.areMessagesDivided = false;
+      this.areNoMessages = false;
 
       while (this.node.firstChild) {
         this.node.firstChild.remove();
@@ -55,6 +63,12 @@ export class MessagesField extends ElementCreator {
         }
 
         this.addMessage(message);
+      }
+
+      if (this.app.messages.length === 0) {
+        this.hintMessage.textContent = 'There are no messages yet. Send the first one to start the dialog';
+        this.node.append(this.hintMessage);
+        this.areNoMessages = true;
       }
     });
 
