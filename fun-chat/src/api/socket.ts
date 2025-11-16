@@ -17,6 +17,7 @@ export class Socket {
   private receiveMessageHistoryEvent: Event;
   private updateMessageDeliveryStatusEvent: CustomEvent | undefined;
   private updateMessageReadStatusEvent: CustomEvent | undefined;
+  private updateMessageEditStatusEvent: CustomEvent | undefined;
   private deleteMessageEvent: CustomEvent | undefined;
 
   constructor(app: App) {
@@ -160,6 +161,28 @@ export class Socket {
           });
 
           globalThis.dispatchEvent(this.deleteMessageEvent);
+
+          break;
+        }
+        case RequestTypes.MSG_EDIT: {
+          const targetMessage: IMessage | undefined = this.app.messages.find(
+            (message: IMessage): boolean => message.id === messageObject.payload.message.id,
+          );
+
+          if (targetMessage) {
+            targetMessage.status.isEdited = messageObject.payload.message.status.isEdited;
+            targetMessage.text = messageObject.payload.message.text;
+          }
+
+          this.updateMessageEditStatusEvent = new CustomEvent(EventNames.updateMessageEditStatus, {
+            detail: {
+              id: messageObject.payload.message.id,
+              text: messageObject.payload.message.text,
+              isEdited: messageObject.payload.message.status.isEdited,
+            },
+          });
+
+          globalThis.dispatchEvent(this.updateMessageEditStatusEvent);
 
           break;
         }
@@ -323,6 +346,24 @@ export class Socket {
       payload: {
         message: {
           id: messageID,
+        },
+      },
+    };
+
+    const stringifiedBody: string = JSON.stringify(requestBody);
+
+    this.socket.send(stringifiedBody);
+    console.log('sent:', stringifiedBody);
+  }
+
+  public editMessage(messageID: string, messageText: string): void {
+    const requestBody = {
+      id: this.getId(),
+      type: RequestTypes.MSG_EDIT,
+      payload: {
+        message: {
+          id: messageID,
+          text: messageText,
         },
       },
     };

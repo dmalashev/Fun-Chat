@@ -21,6 +21,7 @@ export enum EventNames {
   changeUserParameters = 'changeUserParameters',
   click = 'click',
   deleteMessage = 'deleteMessage',
+  editMode = 'editMode',
   hashchange = 'hashchange',
   input = 'input',
   message = 'message',
@@ -32,6 +33,7 @@ export enum EventNames {
   selectUser = 'selectUser',
   submit = 'submit',
   updateMessageDeliveryStatus = 'updateMessageDeliveryStatus',
+  updateMessageEditStatus = 'updateMessageEditStatus',
   updateMessageReadStatus = 'updateMessageReadStatus',
   updateUserList = 'updateUserList',
 }
@@ -48,6 +50,7 @@ export enum RequestTypes {
   MSG_DELIVER = 'MSG_DELIVER',
   MSG_READ = 'MSG_READ',
   MSG_DELETE = 'MSG_DELETE',
+  MSG_EDIT = 'MSG_EDIT',
   ERROR = 'ERROR',
 }
 

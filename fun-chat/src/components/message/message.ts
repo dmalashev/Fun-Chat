@@ -4,6 +4,7 @@ import { IMessage } from '../../types/interfaces';
 import { ElementCreator } from '../../utils/element-creator';
 import { getFormattedTime } from '../../utils/get-formatted-time';
 import deleteIcon from '../../assets/images/delete.svg';
+import editIcon from '../../assets/images/edit.svg';
 import { Socket } from '../../api/socket';
 
 enum CssClasses {
@@ -18,16 +19,21 @@ export class Message extends ElementCreator {
   private socket: Socket;
   private message: IMessage;
   public id: string;
+  private textContainer: HTMLElement;
   private footer: HTMLElement | undefined;
 
   constructor(message: IMessage, app: App, socket: Socket) {
-    super(HTMLTags.div, CssClasses.MessageContainer, message.text);
+    super(HTMLTags.div, CssClasses.MessageContainer);
     this.app = app;
     this.socket = socket;
     this.message = message;
     this.id = message.id;
+    this.textContainer = new ElementCreator(HTMLTags.span, undefined, message.text).node;
+    this.node.append(this.textContainer);
+
     if (this.app.userParameters.login === message.from) {
       this.footer = this.addFooter();
+      this.addEditButton();
       this.addDeleteButton();
     }
 
@@ -77,6 +83,10 @@ export class Message extends ElementCreator {
       if (this.message.status.isReaded) {
         this.footer.textContent = 'read';
       }
+
+      if (this.message.status.isEdited) {
+        this.footer.append(', edited');
+      }
     }
   }
 
@@ -88,6 +98,12 @@ export class Message extends ElementCreator {
   public changeReadStatus(readStatus: boolean): void {
     this.message.status.isReaded = readStatus;
     this.changeStatus();
+  }
+
+  public changeEditedMessage(editStatus: boolean, text: string): void {
+    this.message.status.isEdited = editStatus;
+    this.changeStatus();
+    this.textContainer.textContent = text;
   }
 
   private addDeleteButton(): void {
@@ -106,5 +122,30 @@ export class Message extends ElementCreator {
     });
 
     this.node.append(deleteButton);
+  }
+
+  private addEditButton(): void {
+    const editButton: HTMLElement = new ElementCreator(HTMLTags.button).node;
+
+    const icon: HTMLElement = new ElementCreator(HTMLTags.img, undefined, undefined, {
+      src: editIcon,
+      alt: 'edit',
+      width: '15',
+    }).node;
+
+    editButton.append(icon);
+
+    editButton.addEventListener(EventNames.click, (): void => {
+      const editModeEvent: CustomEvent = new CustomEvent(EventNames.editMode, {
+        detail: {
+          id: this.message.id,
+          text: this.message.text,
+        },
+      });
+
+      globalThis.dispatchEvent(editModeEvent);
+    });
+
+    this.node.append(editButton);
   }
 }

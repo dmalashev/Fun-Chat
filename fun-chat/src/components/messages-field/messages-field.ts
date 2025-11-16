@@ -79,6 +79,18 @@ export class MessagesField extends ElementCreator {
       }
     });
 
+    globalThis.addEventListener(EventNames.updateMessageEditStatus, (event: Event): void => {
+      if (event instanceof CustomEvent && event.detail) {
+        const message: Message | undefined = this.messagesArray.find(
+          (messageObject: Message): boolean => messageObject.id === event.detail.id,
+        );
+
+        if (message) {
+          message.changeEditedMessage(event.detail.isEdited, event.detail.text);
+        }
+      }
+    });
+
     globalThis.addEventListener(EventNames.changeUserParameters, (): void => {
       while (this.node.firstChild) {
         this.node.firstChild.remove();

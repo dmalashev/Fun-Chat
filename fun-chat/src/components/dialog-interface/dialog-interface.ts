@@ -13,10 +13,12 @@ enum CssClasses {
 export class DialogInterface extends ElementCreator {
   private socket: Socket;
   private selectedUser: IUser | undefined;
+  private isEditMode: boolean;
 
   constructor(socket: Socket) {
     super(HTMLTags.div, CssClasses.DialogInterface);
     this.socket = socket;
+    this.isEditMode = false;
 
     this.addSendForm();
   }
@@ -49,6 +51,8 @@ export class DialogInterface extends ElementCreator {
     const form: HTMLElement = new ElementCreator(HTMLTags.form, CssClasses.SendForm, undefined).node;
     const textField: HTMLElement = this.addTextField();
     const sendButton: HTMLElement = this.addSendButton();
+    let messageID: string;
+    let messageText: string;
 
     form.append(textField, sendButton);
 
@@ -58,7 +62,15 @@ export class DialogInterface extends ElementCreator {
       event.preventDefault();
 
       if (textField instanceof HTMLInputElement && this.selectedUser) {
-        this.socket.sendMessage(this.selectedUser.login, textField.value.trim());
+        if (this.isEditMode) {
+          if (messageText !== textField.value.trim()) {
+            this.socket.editMessage(messageID, textField.value.trim());
+          }
+          this.isEditMode = false;
+        } else {
+          this.socket.sendMessage(this.selectedUser.login, textField.value.trim());
+        }
+
         textField.value = '';
       }
     });
@@ -83,6 +95,20 @@ export class DialogInterface extends ElementCreator {
       if (textField instanceof HTMLInputElement) {
         textField.disabled = true;
         textField.value = '';
+      }
+    });
+
+    globalThis.addEventListener(EventNames.editMode, (event): void => {
+      if (event instanceof CustomEvent && event.detail) {
+        this.isEditMode = true;
+        messageID = event.detail.id;
+        messageText = event.detail.text;
+
+        if (textField instanceof HTMLInputElement && sendButton instanceof HTMLButtonElement) {
+          textField.disabled = false;
+          sendButton.disabled = false;
+          textField.value = event.detail.text;
+        }
       }
     });
   }
