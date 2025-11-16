@@ -21,7 +21,7 @@ export class DialogField extends ElementCreator {
     super(HTMLTags.div, CssClasses.DialogField);
     this.socket = socket;
     this.userName = new UserName(app, socket);
-    this.messageField = new MessagesField(app);
+    this.messageField = new MessagesField(app, socket);
     this.dialogInterface = new DialogInterface(socket);
 
     this.node.append(this.userName.node);

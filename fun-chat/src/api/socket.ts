@@ -17,6 +17,7 @@ export class Socket {
   private receiveMessageHistoryEvent: Event;
   private updateMessageDeliveryStatusEvent: CustomEvent | undefined;
   private updateMessageReadStatusEvent: CustomEvent | undefined;
+  private deleteMessageEvent: CustomEvent | undefined;
 
   constructor(app: App) {
     this.socket = new WebSocket(SERVER_URL);
@@ -138,6 +139,27 @@ export class Socket {
           });
 
           globalThis.dispatchEvent(this.updateMessageReadStatusEvent);
+
+          break;
+        }
+        case RequestTypes.MSG_DELETE: {
+          const targetMessage: IMessage | undefined = this.app.messages.find(
+            (message: IMessage): boolean => message.id === messageObject.payload.message.id,
+          );
+
+          if (targetMessage) {
+            this.app.messages = this.app.messages.filter(
+              (message: IMessage): boolean => message.id !== targetMessage.id,
+            );
+          }
+
+          this.deleteMessageEvent = new CustomEvent(EventNames.deleteMessage, {
+            detail: {
+              id: messageObject.payload.message.id,
+            },
+          });
+
+          globalThis.dispatchEvent(this.deleteMessageEvent);
 
           break;
         }
@@ -292,5 +314,22 @@ export class Socket {
       this.socket.send(stringifiedBody);
       console.log('sent:', stringifiedBody);
     }
+  }
+
+  public deleteMessage(messageID: string): void {
+    const requestBody = {
+      id: this.getId(),
+      type: RequestTypes.MSG_DELETE,
+      payload: {
+        message: {
+          id: messageID,
+        },
+      },
+    };
+
+    const stringifiedBody: string = JSON.stringify(requestBody);
+
+    this.socket.send(stringifiedBody);
+    console.log('sent:', stringifiedBody);
   }
 }

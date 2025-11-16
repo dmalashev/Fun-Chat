@@ -20,6 +20,7 @@ export enum HTMLTags {
 export enum EventNames {
   changeUserParameters = 'changeUserParameters',
   click = 'click',
+  deleteMessage = 'deleteMessage',
   hashchange = 'hashchange',
   input = 'input',
   message = 'message',
@@ -46,6 +47,7 @@ export enum RequestTypes {
   MSG_FROM_USER = 'MSG_FROM_USER',
   MSG_DELIVER = 'MSG_DELIVER',
   MSG_READ = 'MSG_READ',
+  MSG_DELETE = 'MSG_DELETE',
   ERROR = 'ERROR',
 }
 

@@ -4,6 +4,7 @@ import { EventNames, HTMLTags } from '../../types/enums';
 import { IMessage } from '../../types/interfaces';
 import { ElementCreator } from '../../utils/element-creator';
 import { Message } from '../message/message';
+import { Socket } from '../../api/socket';
 
 enum CssClasses {
   MessagesField = 'messages-field',
@@ -16,14 +17,16 @@ enum CssClasses {
 
 export class MessagesField extends ElementCreator {
   private app: App;
+  private socket: Socket;
   private messagesArray: Message[];
   private areMessagesDivided: boolean;
   private dividingLine: ElementCreator;
   private isUserScroll: boolean;
 
-  constructor(app: App) {
+  constructor(app: App, socket: Socket) {
     super(HTMLTags.div, CssClasses.MessagesField, 'The Field for messages');
     this.app = app;
+    this.socket = socket;
     this.messagesArray = [];
     this.areMessagesDivided = false;
     this.dividingLine = new ElementCreator(HTMLTags.hr, CssClasses.DividingLine, 'new messages');
@@ -82,6 +85,19 @@ export class MessagesField extends ElementCreator {
       }
     });
 
+    globalThis.addEventListener(EventNames.deleteMessage, (event: Event): void => {
+      if (event instanceof CustomEvent && event.detail) {
+        const message: Message | undefined = this.messagesArray.find(
+          (message: Message): boolean => message.id === event.detail.id,
+        );
+
+        if (message) {
+          message.node.remove();
+          this.messagesArray = this.messagesArray.filter((message: Message): boolean => message.id !== event.detail.id);
+        }
+      }
+    });
+
     this.node.addEventListener(EventNames.scroll, (): void => {
       if (this.isUserScroll) {
         const readEvent: Event = new Event(EventNames.readMessages);
@@ -98,7 +114,7 @@ export class MessagesField extends ElementCreator {
   }
 
   private addMessage(message: IMessage): void {
-    const messageObject: Message = new Message(message, this.app);
+    const messageObject: Message = new Message(message, this.app, this.socket);
     this.node.append(messageObject.node);
 
     if (message.status.isReaded || !this.areMessagesDivided) {
