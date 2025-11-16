@@ -75,6 +75,9 @@ export class DialogInterface extends ElementCreator {
         }
 
         textField.value = '';
+        if (sendButton instanceof HTMLButtonElement) {
+          sendButton.disabled = true;
+        }
       }
     };
 
