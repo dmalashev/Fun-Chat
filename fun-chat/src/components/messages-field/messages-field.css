@@ -1,0 +1,49 @@
+.messages-field {
+  overflow-y: scroll;
+  height: 80%;
+}
+
+.message-container {
+  text-wrap: inherit;
+  padding: 5px 10px;
+  font-size: 18px;
+}
+
+.message-container:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.message-container.me {
+  text-align: end;
+}
+
+.hint-message {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.message-header {
+  font-size: 14px;
+  padding-bottom: 5px;
+}
+
+.message-footer {
+  font-size: 14px;
+  color: lightgray;
+  padding-top: 5px;
+}
+
+.dividing-line {
+  border: none;
+  color: gray;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  padding-bottom: 2px;
+  background-color: rgba(0, 0, 0, 0.05);
+  margin: 0;
+}

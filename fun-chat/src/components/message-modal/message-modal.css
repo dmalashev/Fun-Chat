@@ -1,0 +1,19 @@
+.modal-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background-color: white;
+  border: 2px solid black;
+  padding: 20px;
+  font-weight: bold;
+  font-size: 20px;
+}
